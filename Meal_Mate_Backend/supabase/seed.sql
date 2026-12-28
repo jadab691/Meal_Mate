@@ -1,0 +1,1 @@
+-- No shared seed rows: utility types are created per mess during signup.
