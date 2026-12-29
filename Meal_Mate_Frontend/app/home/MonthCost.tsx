@@ -10,7 +10,7 @@ import type { MarketPurchase, Member } from '@/services/api.types';
 import { useMess } from '@/context/MessContext';
 
 const normalizeDate = (dateStr: string) => {
-  const parsed = new Date(dateStr);
+  const parsed = new Date(`${dateStr}T00:00:00`);
   if (isNaN(parsed.getTime())) return dateStr;
   return parsed.toLocaleDateString('en-US', {
     month: 'long',
@@ -129,7 +129,7 @@ const MonthCost = () => {
       <ScrollView className={`flex-1 bg-base`} contentContainerStyle={{ paddingBottom: 100 }}>        
         <View className={` bg-base`}>
           
-          <Pressable className={`flex-row items-center border-b-2 px-5 py-10 mb-3 bg-100 border-300-tiny`} onPress={() => router.push('../tabs/Home')} >
+          <Pressable className="flex-row items-center border-b px-5 py-4 mb-2 bg-100 border-300-tiny" onPress={() => router.push('../tabs/Home')} >
             <MaterialIcon name="keyboard-arrow-left" size={32} className="text-300" />
             <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-200`}> Month Cost </Text>
             <View style={{ width: 32 }} />
@@ -137,8 +137,8 @@ const MonthCost = () => {
         </View>
 
         {/* Month  */}
-        <View className="m-5 ">
-          <View className={`flex-row items-center justify-between rounded-xl border-2  px-4 py-5   bg-100 border-100`}>
+        <View className="mx-5 mb-3 mt-4">
+          <View className="flex-row items-center justify-between rounded-xl border px-3 py-3 bg-100 border-100">
             <Pressable onPress={() => changeMonth(-1)}>
               <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
             </Pressable>
@@ -166,42 +166,42 @@ const MonthCost = () => {
 
         return (
             <View key={date} className="mx-5 mb-3">
-            <View className={`rounded-xl  overflow-hidden p-5 bg-200`} >
+            <View className="overflow-hidden rounded-xl bg-200 p-3">
 
-                <Pressable onPress={() => toggleDate(date)} className="flex-row items-center justify-between px-3 py-4" >
-                <Text className={`text-base font-semibold text-200`}> {date} </Text>
+                <Pressable onPress={() => toggleDate(date)} className="flex-row items-center justify-between px-1 py-2">
+                <Text className="text-sm font-semibold text-200">{date}</Text>
                 <Ionicon name={isExpanded ? 'chevron-up' : 'chevron-down'} size={20} className="text-300" />
                 </Pressable>
 
                 {/* Product Information */}
                 {isExpanded && (
-                <View className="px-2 pb-3">
+                <View className="px-1 pb-1">
                     {dayData.length > 0 ? (
                     <>
                         {dayData.map((member, index) => (
-                        <View key={member.id || index} className={`mb-2 rounded-xl border  bg-100 border-100`} >
-                            <View className="p-4">
-                            <Text className={`text-lg font-semibold text-100`}> {member.name || 'Unknown'}</Text>
+                        <View key={member.id || index} className="mb-1 rounded-xl border bg-100 border-100">
+                            <View className="px-3 pt-3">
+                            <Text className="text-xs font-medium text-100">{member.name || 'Unknown'}</Text>
                             </View>
 
-                            <View className="mx-4 h-[1px] bg-gray-200" />
+                            <View className="mx-3 mt-2 h-[1px] bg-gray-200" />
 
-                            <View className="flex-row items-center justify-between p-4">
-                            <Text className={`text-base font-medium text-100`}> {member.product || 'Unknown'} </Text>
+                            <View className="flex-row items-center justify-between px-3 py-2">
+                            <Text className="text-xs font-medium text-100">{member.product || 'Unknown'}</Text>
 
-                            <Text className={`text-base font-semibold text-100`}> ৳{Number(member.cost || 0).toLocaleString()} </Text>
+                            <Text className="text-xs font-semibold text-100">৳{Number(member.cost || 0).toLocaleString()}</Text>
                             </View>
                         </View>
                         ))}
 
                         {/* Daily Total cost */}
-                        <View className="  px-2 py-1">
-                        <Text className={`font-bold text-right text-100`}>Cost - ৳{dayTotal.toLocaleString()}</Text>
+                        <View className="px-2 py-1">
+                        <Text className="text-right text-xs font-bold text-100">Cost - ৳{dayTotal.toLocaleString()}</Text>
                         </View>
                     </>
                     ) : (
                     <View className="rounded-lg px-2">
-                        <Text className={`text-sm text-300`}> No market cost for this day </Text>
+                        <Text className="text-xs italic text-300">No market cost for this day</Text>
                     </View>
                     )}
                 </View>
@@ -215,9 +215,9 @@ const MonthCost = () => {
 
       {/* Month's Total Cost */}
                 
-                <View className="mx-5 mb-5 flex-row items-center justify-between py-5">
-                <Text className={`text-xl font-semibold text-100`}> Total cost</Text>
-                <Text className={`text-2xl font-bold text-100`}> ৳{totalCost.toLocaleString('en-BD')} </Text>
+                <View className="flex-row items-center justify-between border-t border-300-tiny bg-100 px-5 py-4">
+                <Text className="text-base font-semibold text-100">Total cost</Text>
+                <Text className="text-base font-semibold text-100">৳{totalCost.toLocaleString('en-BD')}</Text>
                 </View>
 
 

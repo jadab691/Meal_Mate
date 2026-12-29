@@ -109,9 +109,9 @@ const ProfileInfo = () => {
           keyboardShouldPersistTaps="handled"
         >
           {/* Header */}
-          <View className="mb-10">
+          <View className="mb-5">
             <Pressable
-              className="flex-row items-center px-5 py-10 bg-100 border-b-2 border-300-tiny"
+                className="flex-row items-center px-5 py-4 bg-100 border-b border-300-tiny"
               onPress={goBack}
             >
               <MaterialIcon
@@ -119,7 +119,7 @@ const ProfileInfo = () => {
                 size={32}
                 className="text-100"
               />
-              <Text className="ml-3 flex-1 text-center text-xl font-semibold text-100">
+              <Text               className="ml-3 flex-1 text-center text-xl font-semibold text-100">
                 Profile Information
               </Text>
             </Pressable>
@@ -129,13 +129,13 @@ const ProfileInfo = () => {
 
           {/* Name_section_profile_info */}
           <View className="px-5">
-            <Text className="mb-2 text-lg font-normal text-300">Full Name</Text>
-            <View className="flex-row items-center rounded-2xl border-2 px-4 py-5 bg-100 border-200-input">
-              <ProfileIcon width={24} height={24} className="text-300" />
+            <Text className="mb-2 text-sm font-normal text-300">Full Name</Text>
+            <View className="flex-row items-center rounded-xl border px-4 py-4 bg-100 border-200-input">
+              <ProfileIcon width={18} height={18} className="text-300" />
 
               {editField === "name" ? (
                 <TextInput
-                  className="ml-3 flex-1 text-xl text-100"
+                  className="ml-2 flex-1 text-base text-100"
                   value={name}
                   onChangeText={setName}
                   onSubmitEditing={() => setEditField(null)}
@@ -143,7 +143,7 @@ const ProfileInfo = () => {
                   autoFocus
                 />
               ) : (
-                <Text className="ml-3 flex-1 text-xl font-normal text-100">
+                <Text className="ml-2 flex-1 text-base font-normal text-300">
                   {name}
                 </Text>
               )}
@@ -158,17 +158,17 @@ const ProfileInfo = () => {
 
           {/* Email_section--profile_info */}
           <View className="px-5 pt-4">
-            <Text className="mb-2 text-lg font-normal text-300">Email</Text>
-            <View className="flex-row items-center rounded-2xl border-2 px-4 py-5 bg-100 border-200-input">
+            <Text className="mb-2 text-sm font-normal text-300">Email</Text>
+            <View className="flex-row items-center rounded-xl border px-4 py-4 bg-100 border-200-input">
               <MaterialCommunityIcon
                 name="email-outline"
-                size={24}
+                size={18}
                 className="text-300"
               />
 
               {editField === "email" ? (
                 <TextInput
-                  className="ml-3 flex-1 text-xl text-100"
+                  className="ml-2 flex-1 text-base text-100"
                   value={email}
                   onChangeText={setEmail}
                   onSubmitEditing={() => setEditField(null)}
@@ -177,7 +177,7 @@ const ProfileInfo = () => {
                   autoFocus
                 />
               ) : (
-                <Text className="ml-3 flex-1 text-xl font-normal text-100">
+                <Text className="ml-2 flex-1 text-base font-normal text-300">
                   {email}
                 </Text>
               )}
@@ -192,15 +192,15 @@ const ProfileInfo = () => {
 
           {/* Phone_section--profile_info */}
           <View className="px-5 pt-4">
-            <Text className="mb-2 text-lg font-normal text-300">
+            <Text className="mb-2 text-sm font-normal text-300">
               Phone Number
             </Text>
-            <View className="flex-row items-center rounded-2xl border-2 px-4 py-5 bg-100 border-200-input">
-              <FeatherIcon name="phone" size={24} className="text-300" />
+            <View className="flex-row items-center rounded-xl border px-4 py-4 bg-100 border-200-input">
+              <FeatherIcon name="phone" size={18} className="text-300" />
 
               {editField === "phone" ? (
                 <TextInput
-                  className="ml-3 flex-1 text-xl text-100"
+                  className="ml-2 flex-1 text-base text-100"
                   value={phone}
                   onChangeText={setPhone}
                   onSubmitEditing={() => setEditField(null)}
@@ -208,7 +208,7 @@ const ProfileInfo = () => {
                   autoFocus
                 />
               ) : (
-                <Text className="ml-3 flex-1 text-xl font-normal text-100">
+                <Text className="ml-2 flex-1 text-base font-normal text-300">
                   {phone}
                 </Text>
               )}

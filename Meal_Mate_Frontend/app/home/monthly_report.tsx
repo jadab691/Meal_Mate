@@ -53,28 +53,35 @@ const MonthlyReport = () => {
     });
   };
 
-  const formattedMonth = month.toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
+  const formattedMonth = `${month.toLocaleString("en-US", { month: "long" })}, ${month.getFullYear()}`;
   const summary = rows[0];
   const money = (value: number | string | undefined) =>
     `৳${Number(value ?? 0).toLocaleString("en-BD", { maximumFractionDigits: 2 })}`;
+  const mealRate = (value: number | string | undefined) =>
+    `৳${Number(value ?? 0).toLocaleString("en-BD", { maximumFractionDigits: 3 })}`;
+  const balance = (value: number | string | undefined) => {
+    const amount = Number(value ?? 0);
+    const prefix = amount < 0 ? "-৳" : "৳";
+    return `${prefix}${Math.abs(amount).toLocaleString("en-BD", { maximumFractionDigits: 2 })}`;
+  };
 
   return (
-    <SafeAreaView className={`flex-1 bg-base`}>
-          <ScrollView className={`flex-1 bg-base`} contentContainerStyle={{ paddingBottom: 100 }}>        
-            <View className={` bg-base`}>
-
-
-        <Pressable className={`mb-5  flex-row items-center border-b-2 px-5 py-10 bg-100 border-300-tiny`} onPress={() => router.back()} >
-          <MaterialIcon name="keyboard-arrow-left" size={32} className="text-300" />
-          <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}>  Monthly Report </Text>
-          <View className="w-8" />
-        </Pressable>
+    <SafeAreaView className="flex-1 bg-base">
+      <ScrollView className="flex-1 bg-base" contentContainerStyle={{ paddingBottom: 100 }}>
+        <View className="bg-base">
+          <Pressable
+            className="flex-row items-center border-b border-300-tiny bg-100 px-5 py-4"
+            onPress={() => router.back()}
+          >
+            <MaterialIcon name="keyboard-arrow-left" size={28} className="text-300" />
+            <Text className="ml-3 flex-1 text-center text-xl font-semibold text-100">
+              Monthly Report
+            </Text>
+            <View className="w-8" />
+          </Pressable>
 
         {/* Month Selector */}
-        <View className={`mx-5 my-5 flex-row items-center justify-between rounded-xl border-2  px-4 py-5 bg-100 border-100`} >
+        <View className="mx-5 my-5 flex-row items-center justify-between rounded-xl border border-100 bg-100 px-3 py-4">
           <Pressable onPress={() => changeMonth(-1)}>
             <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
           </Pressable>
@@ -88,67 +95,74 @@ const MonthlyReport = () => {
 
 
         {/*Total Count Cards */}
-        <View className="mx-5 flex-row py-1">
-          <View className={`mr-1 flex-1 items-center rounded-xl border  p-3 shadow-md bg-100 border-100`}>
+        <View className="mx-5 flex-row gap-3 py-1">
+          <View className="flex-1 items-center rounded-xl border border-100 bg-100 p-4">
             <Text className={`text-center text-lg font-semibold text-100`}> {isLoading ? "…" : Number(summary?.mess_meal_count ?? 0).toLocaleString()} </Text>
             <Text className={`text-center text-sm text-200`}> Total Meals</Text>
           </View>
 
-          <View className={`mx-1 flex-1 items-center rounded-xl border p-3 shadow-md bg-100 border-100`}>
+          <View className="flex-1 items-center rounded-xl border border-100 bg-100 p-4">
             <Text className={`text-center text-lg font-semibold text-100`}> {isLoading ? "…" : money(summary?.mess_market_cost)} </Text>
-            <Text className={`text-center text-sm text-200`}> Market Cost</Text>
+            <Text className={`text-center text-sm text-200`}> Total Cost</Text>
           </View>
 
-          <View className={`ml-1 flex-1 items-center rounded-xl border  p-3 shadow-md  bg-100 border-100`}>
-            <Text className={`text-center text-lg font-semibold text-100`}> {isLoading ? "…" : money(summary?.market_cost_per_meal)} </Text>
+          <View className="flex-1 items-center rounded-xl border border-100 bg-100 p-4">
+            <Text className={`text-center text-lg font-semibold text-100`}> {isLoading ? "…" : mealRate(summary?.market_cost_per_meal)} </Text>
             <Text className={`text-center text-sm text-200`}> Meal Rate </Text>
           </View>
         </View>
 
         {/* Members Table */}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View className={`mx-5 mb-5 mt-4 overflow-hidden rounded-xl border bg-100 border-100`}>
-            
-            <View className={`flex-row border-b-2 py-5 px-1  border-300-tiny`}>
-              <Text className={`w-24 px-3 font-semibold text-200`}> Member </Text>
-              <Text className={`w-20 text-center font-semibold text-200`}> Meals </Text>
-              <Text className={`w-20 text-center font-semibold text-200`}> Cost </Text>
-              <Text className={`w-20 text-center font-semibold text-200`}> Paid </Text>
-              <Text className={`w-20 text-center font-semibold text-200`}> Due/Rec. </Text>
-            </View>
-
-            {/* Table List */}
-            {isLoading ? (
-              <View className="items-center p-6"><ActivityIndicator /></View>
-            ) : rows.length === 0 ? (
-              <View className="items-center p-6"><Text className="text-200">No members or report data for this month.</Text></View>
-            ) : rows.map((member) => (
-              <View key={member.member_id} className={`flex-row items-center border-b py-5 px-1 border-300-tiny`} >
-                <Text className={`w-24 px-5 text-base text-200`}> {member.member_name} </Text>
-
-                <Text className={`w-20 text-center text-base text-100`}> {Number(member.meal_count)} </Text>
-
-                <Text className={`w-20 text-center text-base text-100`}> {money(member.member_meal_cost)} </Text>
-
-                <Text className={`w-20 text-center text-base text-100`}> {money(member.member_payments)} </Text>
-
-               
-                <Text className={`w-20 text-center text-base font-semibold ${
-                    Number(member.member_balance) <= 0
-                      ? "text-success-600"
-                      : "text-danger-600"
-                  }`}
-                >
-                  {money(member.member_balance)}
-                </Text>
-
-              </View>
-            ))}
+        <View className="mx-5 mb-5 mt-4 overflow-hidden rounded-2xl border border-100 bg-100">
+          <View className="flex-row items-center gap-2 border-b border-300-tiny px-4 py-5">
+            <Text className="min-w-0 flex-1 text-sm font-semibold text-200">Member</Text>
+            <Text className="w-[50px] text-right text-sm font-semibold text-200">Meals</Text>
+            <Text className="w-[65px] text-right text-sm font-semibold text-200">Cost</Text>
+            <Text className="w-[60px] text-right text-sm font-semibold text-200">Paid</Text>
+            <Text className="w-[65px] text-right text-sm font-semibold text-200">Due/Rec.</Text>
           </View>
-        </ScrollView>
+
+          {isLoading ? (
+            <View className="items-center p-6"><ActivityIndicator /></View>
+          ) : rows.length === 0 ? (
+            <View className="items-center p-6">
+              <Text className="text-center text-200">No members or report data for this month.</Text>
+            </View>
+          ) : rows.map((member, index) => (
+            <View
+              key={member.member_id}
+              className={`flex-row items-center gap-2 px-4 py-5 ${
+                index < rows.length - 1 ? "border-b border-300-tiny" : ""
+              }`}
+            >
+              <Text className="min-w-0 flex-1 text-sm text-200" numberOfLines={1}>
+                {member.member_name}
+              </Text>
+              <Text className="w-[50px] text-right text-sm font-semibold text-100" numberOfLines={1}>
+                {Number(member.meal_count)}
+              </Text>
+              <Text className="w-[65px] text-right text-sm font-semibold text-100" numberOfLines={1}>
+                {money(member.member_meal_cost)}
+              </Text>
+              <Text className="w-[60px] text-right text-sm font-semibold text-100" numberOfLines={1}>
+                {money(member.member_payments)}
+              </Text>
+              <Text
+                className={`w-[65px] text-right text-sm font-semibold ${
+                  Number(member.member_balance) < 0
+                    ? "text-danger-600"
+                    : "text-success-600"
+                }`}
+                numberOfLines={1}
+              >
+                {balance(member.member_balance)}
+              </Text>
+            </View>
+          ))}
+        </View>
 
 
-          <Pressable className="flex-row items-center justify-center  m-6 rounded-xl border border-300 px-5 py-5" onPress={() => setShowExport(true)} >
+          <Pressable className="mx-5 mb-6 flex-row items-center justify-center rounded-xl border border-300 px-5 py-4" onPress={() => setShowExport(true)} >
             <ExportIcon width={18} height={18} className="text-100" />
             <Text className={`ml-2 text-xl text-100`}> Export </Text>
           </Pressable>

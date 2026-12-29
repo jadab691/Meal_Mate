@@ -1,12 +1,13 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Alert, Pressable, ScrollView, View } from "react-native";
+import { Alert, Image, Pressable, ScrollView, View } from "react-native";
 import Text from "@/components/Text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
 
 
 import PeopleIcon from "../../assets/icons/people.svg";
+import MonthlyReportImage from "../../assets/images/monthly-report.svg";
 
 
 // import AddMemberModal from "../AddMemberModal";eContext";
@@ -111,7 +112,7 @@ const Home = () => {
 
   const percentage = Math.min(100, Math.round((totalMeals / maxMeals) * 100));
 
-  const radius = 34;
+  const radius = 28;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (circumference * percentage) / 100;
 
@@ -122,84 +123,92 @@ const Home = () => {
         contentContainerStyle={{ paddingBottom: 100 }}
       >
         <View className="h-full bg-base">
-          <View className="flex-row p-5 ">
-            <View className="m-2 h-20 w-20 border-2 rounded-full bg-base" />
-            <View>
-              <Text className="text-3xl font-semibold pt-5  mx-2 text-100">
+          <View className="flex-row items-center px-3 py-2">
+            <View className="mr-3 h-10 w-10 overflow-hidden rounded-full border-2 border-300-tiny bg-[#FFFAE2]">
+              <Image
+                source={require("../../assets/images/design-avatar.png")}
+                className="h-full w-full"
+                resizeMode="cover"
+              />
+            </View>
+            <View className="flex-1">
+              <Text className="text-lg font-semibold text-100">
                 Hello {greetingName}!
               </Text>
-              <Text className="mx-2 py-3 text-base font-normal text-300">
-                Today: {formattedDate}{" "}
+              <Text className="pt-1 text-xs font-normal text-300">
+                Today: {formattedDate}
               </Text>
             </View>
           </View>
 
-          <View className="flex-row justify-between px-5 py-3">
-            <View className="w-full rounded-xl p-5 flex-row justify-between items-center bg-warning-light-100 dark:bg-warning-dark-100">
-              <View className="flex-col p-2">
-                <Text className="font-semibold text-xl py-2 text-200">
-                  {" "}
-                  Today’s Total Meals{" "}
+          <View className="mx-3 mt-2">
+            <View
+              className={`w-full flex-row items-center justify-between rounded-2xl p-4 ${
+                isDark
+                  ? "border border-[#FA8D491A] bg-[#FA8D491A]"
+                  : "bg-[#FFF0E8]"
+              }`}
+            >
+              <View className="flex-col">
+                <Text className="py-1 text-sm font-semibold text-200">
+                  Today’s Total Meals
                 </Text>
 
                 <View className="flex-row items-center">
-                  <Text className="text-3xl font-semibold  text-100">
-                    {" "}
-                    {isLoading ? "…" : totalMeals}{" "}
+                  <Text className="text-2xl font-semibold text-100">
+                    {isLoading ? "…" : totalMeals}
                   </Text>
-                  <Text className="py-2 text-300"> Meals </Text>
+                  <Text className="pl-2 text-xs text-300">Meals</Text>
                 </View>
 
-                <Text className="text-300"> All meals summary for today </Text>
+                <Text className="text-xs text-300">All meals summary for today</Text>
               </View>
 
               {/* circle progress bar */}
-              <View className="h-28 w-28 items-center justify-center">
-                <Svg width={90} height={90}>
+              <View className="h-[72px] w-[72px] items-center justify-center">
+                <Svg width={68} height={68}>
                   <Circle
-                    cx="45"
-                    cy="45"
-                    r={36}
+                    cx="34"
+                    cy="34"
+                    r={radius}
                     stroke={isDark ? "#27272A" : "#E4E4E7"}
-                    strokeWidth="10"
+                    strokeWidth="7"
                     fill="none"
                   />
                   <Circle
-                    cx="45"
-                    cy="45"
-                    r={36}
+                    cx="34"
+                    cy="34"
+                    r={radius}
                     stroke={isDark ? "#FFFFFF" : "#18181B"}
-                    strokeWidth="10"
+                    strokeWidth="7"
                     fill="none"
                     strokeDasharray={circumference}
                     strokeDashoffset={strokeDashoffset}
                     strokeLinecap="round"
                     rotation="-90"
-                    origin="45, 45"
+                    origin="34, 34"
                   />
                 </Svg>
 
                 <View className="absolute items-center">
-                  <FoodIcon width={18} height={18} className="text-200" />
-                  <Text className="text-xs font-semibold">
-                    {" "}
-                    {isLoading ? "…" : `${totalMeals}/${maxMeals}`}{" "}
+                  <FoodIcon width={14} height={14} className="text-200" />
+                  <Text className="text-[9px] font-semibold">
+                    {isLoading ? "…" : `${totalMeals}/${maxMeals}`}
                   </Text>
                 </View>
               </View>
             </View>
-            <View></View>
           </View>
 
           {/* Todays Meal */}
-          <View className="flex-row justify-between mx-5  py-2">
-            <Text className="font-normal  text-xl text-100">Today’s Meals</Text>
+          <View className="mx-3 flex-row justify-between py-3">
+            <Text className="text-base font-normal text-100">Today’s Meals</Text>
 
             <Pressable
-              className="flex-row items-center mr-2"
+              className="mr-1 flex-row items-center"
               onPress={() => router.push("/home/all_meals")}
             >
-              <Text className="font-normal text-sm text-100">View Details</Text>
+              <Text className="text-xs font-normal text-100">View Details</Text>
               <MaterialIcon
                 name="keyboard-arrow-right"
                 size={18}
@@ -209,83 +218,76 @@ const Home = () => {
           </View>
 
           {/* Todays Meal card */}
-          <View className="flex-row justify-between mx-5 py-1">
-            <View className="flex-1 flex-col rounded-xl items-center shadow-md p-4 mr-1 border-300-tiny bg-100">
+          <View className="mx-3 flex-row justify-between gap-2">
+            <View className="flex-1 flex-col items-center rounded-xl border border-300-tiny bg-100 p-2">
               <View
-                className={`h-[44] w-[44] rounded-xl items-center justify-center  bg-primary-trans-100`}
+                className="h-9 w-9 items-center justify-center rounded-xl bg-primary-trans-100"
               >
                 <BreakfastIcon2 width={24} height={24} className="text-200" />
               </View>
 
-              <Text className="font-semibold  py-2 text-lg text-100">
-                {" "}
-                Breakfast{" "}
+              <Text className="py-1 text-xs font-semibold text-100">
+                Breakfast
               </Text>
-              <Text className="font-semibold text-center text-lg text-100 ">
+              <Text className="text-center text-base font-semibold text-100">
                 {isLoading ? "…" : breakfastCount}
               </Text>
-              <Text className="font-normal text-center  text-sm text-300">
-                {" "}
-                Meals{" "}
+              <Text className="text-center text-[10px] font-normal text-300">
+                Meals
               </Text>
             </View>
 
-            <View className="flex-1 flex-col rounded-xl items-center shadow-md p-4 mx-1 border-300-tiny  bg-100">
+            <View className="flex-1 flex-col items-center rounded-xl border border-300-tiny bg-100 p-2">
               <View
-                className={`h-[44] w-[44] rounded-xl items-center justify-center  primary-trans-100`}
+                className="h-9 w-9 items-center justify-center rounded-xl bg-primary-trans-100"
               >
                 <LunchIcon2 width={24} height={24} className="text-200" />
               </View>
 
-              <Text className="font-semibold  py-2 text-lg text-100">
-                {" "}
-                Lunch{" "}
+              <Text className="py-1 text-xs font-semibold text-100">
+                Lunch
               </Text>
-              <Text className="font-semibold text-center text-lg text-100 ">
+              <Text className="text-center text-base font-semibold text-100">
                 {isLoading ? "…" : lunchCount}
               </Text>
-              <Text className="font-normal text-center  text-sm text-300">
-                {" "}
-                Meals{" "}
+              <Text className="text-center text-[10px] font-normal text-300">
+                Meals
               </Text>
             </View>
 
-            <View className="flex-1 flex-col rounded-xl items-center shadow-md p-4 ml-1 border-300-tiny  bg-100">
+            <View className="flex-1 flex-col items-center rounded-xl border border-300-tiny bg-100 p-2">
               <View
-                className={`h-[44] w-[44] rounded-xl items-center justify-center  primary-trans-100`}
+                className="h-9 w-9 items-center justify-center rounded-xl bg-primary-trans-100"
               >
                 <Dinner2Icon width={24} height={24} className="text-200" />
               </View>
 
-              <Text className="font-semibold  py-2 text-lg text-100">
+              <Text className="py-1 text-xs font-semibold text-100">
                 Dinner
               </Text>
-              <Text className={`font-semibold text-center text-lg  text-100`}>
+              <Text className="text-center text-base font-semibold text-100">
                 {isLoading ? "…" : dinnerCount}
               </Text>
-              <Text className={`font-normal text-center  text-sm text-300`}>
-                {" "}
-                Meals{" "}
+              <Text className="text-center text-[10px] font-normal text-300">
+                Meals
               </Text>
             </View>
           </View>
 
           {/* Daily Cost */}
-          <View className="flex-row items-center mx-5 px-3 py-4 mt-5  rounded-xl border  shadow-lg bg-100  border-300-tiny ">
+          <View className="mx-3 mt-3 flex-row items-center rounded-xl border border-300-tiny bg-100 px-3 py-2">
             <View className="flex-row items-center">
               <View
-                className={`h-[44] w-[44] rounded-xl items-center justify-center mr-3  primary-trans-100`}
+                className="mr-3 h-9 w-9 items-center justify-center rounded-xl bg-primary-trans-100"
               >
                 <ShoppingcartIcon width={24} height={24} className="text-200" />
               </View>
 
               <View>
-                <Text className="font-semibold  text-2xl text-100 ">
-                  {" "}
-                  ৳{isLoading ? "…" : todayMarketCost.toLocaleString("en-BD")}{" "}
+                <Text className="text-base font-semibold text-100">
+                  ৳{isLoading ? "…" : todayMarketCost.toLocaleString("en-BD")}
                 </Text>
-                <Text className="font-normal text-lg text-200 ">
-                  {" "}
+                <Text className="text-xs font-normal text-200">
                   Today’s Cost
                 </Text>
               </View>
@@ -297,29 +299,27 @@ const Home = () => {
             >
               <MaterialIcon
                 name="keyboard-arrow-right"
-                size={32}
+                size={22}
                 className="text-300"
               />
             </Pressable>
           </View>
 
           {/* Monthly Cost */}
-          <View className="flex-row items-center mx-5  px-3 py-4 mt-3 rounded-xl border  shadow-lg bg-100  border-300-tiny ">
+          <View className="mx-3 mt-2 flex-row items-center rounded-xl border border-300-tiny bg-100 px-3 py-2">
             <View className="flex-row items-center">
               <View
-                className={`h-[44] w-[44]  rounded-xl items-center justify-center mr-3  primary-trans-100`}
+                className="mr-3 h-9 w-9 items-center justify-center rounded-xl bg-primary-trans-100"
               >
                 <Wallet2Icon width={24} height={24} className="text-200" />
               </View>
 
               <View>
-                <Text className="font-semibold text-2xl text-100 ">
-                  {" "}
-                  ৳{isLoading ? "…" : monthlyMarketCost.toLocaleString("en-BD")}{" "}
+                <Text className="text-base font-semibold text-100">
+                  ৳{isLoading ? "…" : monthlyMarketCost.toLocaleString("en-BD")}
                 </Text>
-                <Text className="font-normal text-lg text-200 ">
-                  {" "}
-                  Current Month Cost{" "}
+                <Text className="text-xs font-normal text-200">
+                  Current Month Cost
                 </Text>
               </View>
             </View>
@@ -330,23 +330,23 @@ const Home = () => {
             >
               <MaterialIcon
                 name="keyboard-arrow-right"
-                size={32}
+                size={22}
                 className="text-300"
               />
             </Pressable>
           </View>
 
           {/* Member overview card */}
-          <View className="flex-col items-center mx-5   px-5 py-4 mt-3 rounded-xl border shadow-lg bg-100  border-300-tiny ">
-            <View className="flex-row items-center justify-between w-full mb-3">
-              <Text className="font-normal text-lg text-200 ">
+          <View className="mx-3 mt-3 flex-col items-center rounded-xl border border-300-tiny bg-100 px-3 py-3">
+            <View className="mb-2 w-full flex-row items-center justify-between">
+              <Text className="text-xs font-normal text-200">
                 Members Overview
               </Text>
               <Pressable
-                className="flex-row items-center mr-2"
+                className="flex-row items-center"
                 onPress={() => router.push("/home/Member")}
               >
-                <Text className="font-normal text-sm text-300 ">
+                <Text className="text-[10px] font-normal text-300">
                   View Details
                 </Text>
                 <MaterialIcon
@@ -357,25 +357,25 @@ const Home = () => {
               </Pressable>
             </View>
 
-            <View className="flex-row items-center justify-between w-full mb-3 mt-5">
+            <View className="mt-1 w-full flex-row items-center justify-between">
               <View className="flex-row items-center">
-                <View className="h-[52] w-[52]  rounded-2xl items-center justify-center mr-3 bg-black">
+                <View className="mr-3 h-10 w-10 items-center justify-center rounded-xl bg-black">
                   <PeopleIcon width={24} height={24} className="text-inverted" />
                 </View>
 
                 <View>
-                  <Text className="font-semibold text-2xl text-100 "> {isLoading ? "…" : members.length} </Text>
-                  <Text className="font-normal text-base text-200 ">
+                  <Text className="text-lg font-semibold text-100">{isLoading ? "…" : members.length}</Text>
+                  <Text className="text-xs font-normal text-200">
                     Total Members
                   </Text>
                 </View>
               </View>
 
               <View className="ml-auto ">
-                <View className="h-[25] w-[32] rounded-lg items-center justify-center ml-10 bg-200">
-                  <Text className="text-100">{isLoading ? "…" : `+${joinedThisMonth}`}</Text>
+                <View className="ml-8 h-5 w-7 items-center justify-center rounded-md bg-200">
+                  <Text className="text-[10px] text-100">{isLoading ? "…" : `+${joinedThisMonth}`}</Text>
                 </View>
-                <Text className=" text-sm text-300 font-normal">
+                <Text className="text-[9px] font-normal text-300">
                   This Month
                 </Text>
               </View>
@@ -383,19 +383,40 @@ const Home = () => {
           </View>
         </View>
 
-        <View className="m-5 p-5 border rounded-xl bg-100 border-300-tiny">
-          <Pressable onPress={() => router.push("/home/monthly_report")}>
-            <Text className="text-100">Open monthly report</Text>
-          </Pressable>
-        </View>
+        <Pressable
+          className="mx-3 mt-3 overflow-hidden rounded-2xl border border-300-tiny bg-100"
+          onPress={() => router.push("/home/monthly_report")}
+        >
+          <View className="flex-row items-center px-3 py-3">
+            <View className="flex-1 pr-2">
+              <Text className="mb-2 self-start rounded-md border border-300-tiny px-2 py-1 text-[9px] text-300">
+                {date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+              </Text>
+              <Text className="text-sm font-semibold text-100">Monthly report</Text>
+              <Text className="mt-1 text-[10px] text-200">
+                Get your complete monthly spending summary
+              </Text>
+            </View>
+            <MonthlyReportImage width={112} height={80} />
+          </View>
+          <View className="flex-row items-center justify-between border-t border-300-tiny px-3 py-2">
+            <Text className="text-xs font-semibold text-100">View report</Text>
+            <MaterialIcon name="keyboard-arrow-right" size={20} className="text-200" />
+          </View>
+        </Pressable>
       </ScrollView>
 
-      {/* Add Member Button */}
-      {/* <Pressable className={`absolute bottom-12 right-8 h-16 w-16 items-center justify-center rounded-2xl ${ isDark ? "bg-white" : "bg-[#18181B]" }`} onPress={() => setShowMember(true)}>
-          <Add1Icon width={40} height={40} className={isDark ? "#18181B" : "#FFFFFF"}/>
-        </Pressable> */}
-
-      {/* <AddMemberModal isVisible={showMember} onCancel={() => setShowMember(false)} onAdd={(name, phone, date) => { console.log("New Member:", { name, phone, date }); setShowMember(false); }}/> */}
+      <Pressable
+        className="absolute bottom-20 right-5 h-11 w-11 items-center justify-center rounded-xl bg-black"
+        onPress={() => router.push("/home/Member")}
+        accessibilityLabel="Add a member"
+      >
+        <MaterialIcon
+          name="add"
+          size={28}
+          color={isDark ? "#18181B" : "#FFFFFF"}
+        />
+      </Pressable>
     </SafeAreaView>
   );
 };

@@ -249,7 +249,7 @@ const Member = () => {
         <View className="flex-1 bg-base">
           <View className="mb-5">
             <Pressable
-              className="flex-row items-center border-b-2 px-5 py-8 bg-100 border-300-tiny"
+              className="flex-row items-center border-b px-5 py-4 bg-100 border-300-tiny"
               onPress={() => router.push("../tabs/Home")}
             >
               <MaterialIcon
@@ -267,13 +267,13 @@ const Member = () => {
           </View>
 
           <View className="mx-5 my-3">
-            <View className="flex-row items-center rounded-xl border-2 px-4 py-3 bg-100 border-100">
+            <View className="flex-row items-center rounded-xl border px-4 py-3 bg-100 border-100">
               <MaterialIcon name="search" size={24} className="text-300" />
 
               <TextInput
                 value={search}
                 onChangeText={setSearch}
-                placeholder="Search members..."
+                placeholder="Search member"
                 className="ml-3 flex-1 text-base text-100 placeholder:text-primary-500"
               />
             </View>
@@ -312,9 +312,9 @@ const Member = () => {
                       </Pressable>
                     )}
 
-                    <View className="flex-1 flex-row items-center justify-between rounded-xl border-2 px-3 py-4 bg-100 border-100">
-                      <View className="h-[50px] w-[50px] items-center justify-center rounded-xl bg-200">
-                        <Text className="text-lg text-300">
+                    <View className="flex-1 flex-row items-center justify-between rounded-xl border px-4 py-5 bg-100 border-100">
+                      <View className="h-[72px] w-[50px] items-center justify-center rounded-xl bg-200">
+                        <Text className="text-base text-300">
                           {member.name
                             .split(" ")
                             .map((part) => part[0])
@@ -347,7 +347,7 @@ const Member = () => {
                         </View>
 
                         <Text className="mt-1 text-xs text-200">
-                          Joined: {member.joindate}
+                          Joined: {new Date(member.joindate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
                         </Text>
                       </View>
 

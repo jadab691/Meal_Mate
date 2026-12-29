@@ -109,7 +109,7 @@ const AllMeals = () => {
       <ScrollView className={`flex-1 bg-base `} contentContainerStyle={{ paddingBottom: 100 }}>        
         <View className={` bg-base `}>
     
-          <Pressable className={`flex-row items-center border-b-2 px-5 py-10  bg-100 border-300-tiny `} onPress={() => router.push('../tabs/Home')} >
+          <Pressable className="flex-row items-center border-b px-5 py-4 bg-100 border-300-tiny" onPress={() => router.push('../tabs/Home')} >
           <MaterialIcon name="keyboard-arrow-left" size={32} className='text-300' />
           <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}>
             All Meals
@@ -118,13 +118,13 @@ const AllMeals = () => {
       </View>
 
       {/* Daily Date */}
-      <View className="px-5 py-2 mt-5">
-        <View className={`flex-row items-center justify-between rounded-xl border px-4 py-5  bg-100 border-100`}>
+      <View className="mt-4 px-5 py-2">
+        <View className="flex-row items-center justify-between rounded-xl border px-3 py-3 bg-100 border-100">
           <Pressable onPress={() => changeDate(-1)}>
             <SimpleLineIcon name="arrow-left" size={18} className='text-300'/>
           </Pressable>
 
-          <Text className={`text-center font-semibold text-200`}>
+          <Text className="text-center text-sm font-normal text-200">
             {formattedDate}
           </Text>
 
@@ -153,37 +153,37 @@ const AllMeals = () => {
           return (
             <View
               key={member.id || `member-${index}`}
-              className={`mx-5 my-2 rounded-lg border-2 bg-100 border-100`}>
+              className="mx-5 my-1 rounded-xl border bg-100 border-100">
               {/* Member */}
-              <View className="flex-row items-center justify-between px-5 py-5">
-                <Text className={`text-2xl  font-semibold  text-100 `}>{member.name || 'Unknown'}</Text>
+              <View className="flex-row items-center justify-between px-4 py-4">
+                <Text className="text-base font-semibold text-100">{member.name || 'Unknown'}</Text>
                 <View>
-                  <Text className={`text-xl font-semibold text-center  text-100`} >{total}</Text>
-                  <Text className={`font-semibold text-xs  text-200`} >Meals</Text>
+                  <Text className="text-center text-lg font-semibold text-100">{total}</Text>
+                  <Text className="text-center text-[10px] font-semibold text-200">Meals</Text>
                 </View>
               </View>
 
-              <View className={`mx-5 px-5 h-[1px] border-300-tiny`} />
+              <View className="mx-5 h-[1px] bg-200" />
 
               {/* Meal Details */}
-              <View className="flex-row items-center justify-between p-5">
+              <View className="flex-row items-center justify-between px-4 py-3">
                 <View className="flex-row items-center">
                   <BreakfastIcon width={16} height={16} className="text-300"/>
-                  <Text className={`pl-2 text-200`}>
+                  <Text className="pl-1 text-[11px] text-200">
                     Breakfast: {Number(member.breakfast || 0)}
                   </Text>
                 </View>
 
                 <View className="flex-row items-center">
                   <LunchIcon width={16} height={16} className="text-300"/>
-                  <Text className={`pl-2 text-200`}>
+                  <Text className="pl-1 text-[11px] text-200">
                     Lunch: {Number(member.lunch || 0)}
                   </Text>
                 </View>
 
                 <View className="flex-row items-center">
                   <DinnerIcon width={16} height={16} className="text-300"/>
-                  <Text className={`pl-2 text-200`}>
+                  <Text className="pl-1 text-[11px] text-200">
                     Dinner: {Number(member.dinner || 0)}
                   </Text>
                 </View>
@@ -197,38 +197,38 @@ const AllMeals = () => {
     </ScrollView>
 
     {memberList.length > 0 && (
-        <View className={`mt-4 mb-6  px-4  bg-100 border-300-tiny`}>
+        <View className="mt-4 border-t border-300-tiny bg-100 px-4">
           {/* Meal Counts */}
-          <View className="flex-row items-center justify-between mx-5 py-5">
+          <View className="mx-3 flex-row items-center justify-between py-4">
             <View className="flex-row items-center">
               <BreakfastIcon width={20} height={20} className="text-300"/>
-              <Text className={`pl-2 text-200`}> Breakfast:{` `}
-                <Text className={`text-lg font-bold text-100`}> {totals.breakfast} </Text>
+              <Text className="pl-1 text-xs text-200">Breakfast:{" "}
+                <Text className="font-bold text-100">{totals.breakfast}</Text>
               </Text>
             </View>
 
             <View className="flex-row items-center">
               <LunchIcon width={20} height={20} className="text-300"/>
-              <Text className={`pl-2 text-200`}> Lunch:{` `}
-                <Text className={`text-lg font-bold text-100`}> {totals.lunch} </Text>
+              <Text className="pl-1 text-xs text-200">Lunch:{" "}
+                <Text className="font-bold text-100">{totals.lunch}</Text>
               </Text>
             </View>
 
             <View className="flex-row items-center">
               <DinnerIcon width={20} height={20} className="text-300"/>
-              <Text className={`pl-2 text-200`}> Dinner:{` `}
-                <Text className={`text-lg font-bold text-100`}> {totals.dinner} </Text>
+              <Text className="pl-1 text-xs text-200">Dinner:{" "}
+                <Text className="font-bold text-100">{totals.dinner}</Text>
               </Text>
             </View>
           </View>
 
           {/* Divider */}
-          <View className={`mx-5 mt-5 h-[1px] border-300-tiny`} />
+          <View className="mx-3 h-[1px] bg-300-tiny" />
 
           {/* Today's Total Meals */}
-          <View className="flex-row items-center justify-between py-5 mx-4">
-            <Text className={`text-2xl font-semibold text-100`}>{"Today's total meals"}</Text>
-            <Text className={`text-3xl font-bold  text-100`}>
+          <View className="mx-3 flex-row items-center justify-between py-4">
+            <Text className="text-lg font-semibold text-100">Today’s total meals</Text>
+            <Text className="text-lg font-bold text-100">
               {grandTotal}
             </Text>
           </View>

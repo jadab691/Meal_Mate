@@ -14,7 +14,7 @@ import {
 import { FredokaOne_400Regular } from "@expo-google-fonts/fredoka-one";
 import { ActivityIndicator, Alert, Pressable, View } from "react-native";
 import Text from "@/components/Text";
-import { ThemeProvider } from "../context/ThemeContext";
+import { ThemeProvider, useTheme } from "../context/ThemeContext";
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import { MessProvider, useMess } from "../context/MessContext";
 import "./global.css";
@@ -84,6 +84,11 @@ function MessStatus() {
   );
 }
 
+function AppStatusBar() {
+  const { isDark } = useTheme();
+  return <StatusBar style={isDark ? "light" : "dark"} />;
+}
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     Fustat_300Light,
@@ -113,7 +118,7 @@ export default function RootLayout() {
     <ThemeProvider>
       <AuthProvider>
         <MessProvider>
-          <StatusBar style="auto" />
+          <AppStatusBar />
           <AuthRedirector />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="index" />

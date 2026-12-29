@@ -162,70 +162,77 @@ const Meal = () => {
     (total, member) => total + member.breakfast + member.lunch + member.dinner + member.guest,
     0,
   );
+  const dailyTotalMeals = members.reduce((total, member) => {
+    const choice = getChoice(member.id);
+    return (
+      total +
+      Number(choice.breakfast) +
+      Number(choice.lunch) +
+      Number(choice.dinner) +
+      getGuestCount(member.id)
+    );
+  }, 0);
 
   return (
-    <SafeAreaView className={`flex-1 bg-100 border-300-tiny`}>
-           <ScrollView className={`flex-1 bg-base `} contentContainerStyle={{ paddingBottom: 100 }}>        
-              <View className={`h-full bg-base`}>
-    
+    <SafeAreaView className="flex-1 bg-base">
+      <ScrollView className="flex-1 bg-base" contentContainerStyle={{ paddingBottom: 100 }}>
+        <View className="flex-1 bg-base">
 
-      <View className='mb-5'>
-        <View className={`flex-row items-center shadow-gray-800 px-5 py-10 border-300-tiny bg-100`} >
-          <Text className={`ml-3 text-center font-semibold flex-1 text-xl text-100 `}>Meals </Text>
-        </View>
-      </View>
-
-      <View >
-        {/* Total meal */}
-        <View className="px-5 py-2">
-          <Pressable
-            className={`flex-row items-center rounded-xl border-2  px-4 py-5  border-100 bg-100`}
-            onPress={() => router.push("/meal-record")}
-          >
-            <Text className={`flex-1 text-base font-normal   text-300 `}> Current Month Total Meals </Text>
-            <Text className={`mr-4 text-base font-bold text-100 `}> {totalMeals} </Text>
-            <SimpleLineIcon name="arrow-right" size={18} className="text-default-700 dark:text-white" />
-          </Pressable>
-        </View>
-
-        {/* Date and add-guest */}
-        <View className="px-5 py-2  items-center flex-row">
-          <View className={`flex-row items-center rounded-xl border-2  px-2 py-5 border-100 bg-100`}>
-            <Pressable onPress={() => changeDate(-1)}>
-              <SimpleLineIcon name="arrow-left" size={18} className="text-default-700 dark:text-white" />
-            </Pressable>
-
-            <Text className={`mx-2  font-semibold  text-200 `} > {formattedDate} </Text>
-
-            <Pressable onPress={() => changeDate(1)}>
-              <SimpleLineIcon name="arrow-right" size={18} className="text-default-700 dark:text-white" />
-            </Pressable>
+          <View className="mb-2">
+            <View className="flex-row items-center border-b border-300-tiny bg-100 px-5 py-4">
+              <Text className="flex-1 text-center text-xl font-semibold text-100">Meals</Text>
+            </View>
           </View>
 
-          <Pressable className={`flex-row items-center rounded-xl border-2  px-2 py-5 ml-2 border-100 bg-100`} onPress={() => setShowGuest(true)}>
-            <Ionicon name="add" size={24} className="text-default-700 dark:text-white" />
-            <Text className={`pl-2 text-lg font-semibold text-100 `} >Guest</Text>
-          </Pressable>
-        </View>
-
-        {/* Meal checkbox */}
-        <View className="px-5 py-2">
-          <View className={`rounded-xl border-2  border-100 bg-100`}>
-            <View className={`flex-row items-center  border-b-2  py-4  border-100 `}>
-              <Text className={`flex-1 pl-4 font-semibold text-xl text-100-light `} >
-                Member
-              </Text>
-
-              <Text className={`w-16 text-xl text-center font-semibold text-100-light `} >B</Text>
-              <Text className={`w-16 text-xl text-center font-semibold text-100-light `}>L</Text>
-              <Text className={`w-16 text-xl text-center font-semibold text-100-light `}>D</Text>
-              <Text className={`w-20 text-xl text-center font-semibold text-100-light `}>Total</Text>
+          <View>
+            {/* Total meal */}
+            <View className="px-5 py-2">
+              <Pressable
+                className="flex-row items-center rounded-xl border border-100 bg-100 px-4 py-4"
+                onPress={() => router.push("/meal-record")}
+              >
+                <Text className="flex-1 text-base font-normal text-300">Current Month Total Meals</Text>
+                <Text className="mr-4 text-xl font-bold text-100">{totalMeals}</Text>
+                <SimpleLineIcon name="arrow-right" size={18} className="text-default-700 dark:text-white" />
+              </Pressable>
             </View>
+
+            {/* Date and add-guest */}
+            <View className="flex-row items-center px-5 py-1">
+              <View className="mr-3 flex-1 flex-row items-center justify-between rounded-xl border border-100 bg-100 px-3 py-3">
+                <Pressable onPress={() => changeDate(-1)} accessibilityLabel="Previous day">
+                  <SimpleLineIcon name="arrow-left" size={18} className="text-default-700 dark:text-white" />
+                </Pressable>
+
+                <Text className="mx-1 text-center text-sm font-semibold text-200">{formattedDate}</Text>
+
+                <Pressable onPress={() => changeDate(1)} accessibilityLabel="Next day">
+                  <SimpleLineIcon name="arrow-right" size={18} className="text-default-700 dark:text-white" />
+                </Pressable>
+              </View>
+
+              <Pressable className="flex-row items-center rounded-xl border border-100 bg-100 px-3 py-3" onPress={() => setShowGuest(true)}>
+                <Ionicon name="add" size={20} className="text-default-700 dark:text-white" />
+                <Text className="pl-1 text-base font-semibold text-100">Guest</Text>
+              </Pressable>
+            </View>
+
+            {/* Meal checkbox */}
+            <View className="px-5 py-2">
+              <View className="rounded-xl border border-100 bg-100">
+                <View className="flex-row items-center border-b border-100 py-3">
+                  <Text className="flex-1 pl-4 text-base font-semibold text-100-light">Member</Text>
+
+                  <Text className="w-12 text-center text-base font-semibold text-100-light">B</Text>
+                  <Text className="w-12 text-center text-base font-semibold text-100-light">L</Text>
+                  <Text className="w-12 text-center text-base font-semibold text-100-light">D</Text>
+                  <Text className="w-16 text-center text-base font-semibold text-100-light">Total</Text>
+                </View>
 
 
 
             {/* Member */}
-            <View className="flex-col mx-2 items-center py-4 " >
+            <View className="mx-4 flex-col items-center py-1">
               {isLoading ? (
                 <ActivityIndicator className="py-8" />
               ) : members.map((member) => (
@@ -239,28 +246,28 @@ const Meal = () => {
                     guestCount;
 
                   return (
-                <View key={member.id} className={`flex-row items-center border-b-2  py-4 border-100 `} style={{ minHeight: 70 }}>
+                <View key={member.id} className="flex-row items-center border-b border-100 py-4" style={{ minHeight: 68 }}>
                   <Text className={`flex-1 pl-4 text-200 `} > {member.name}</Text>
-                  <View className="w-16 items-center">
+                  <View className="w-12 items-center">
                     <Checkbox value={choice.breakfast} disabled={busyKeys.includes(`${member.id}:${dateKey}`)} onValueChange={() => void updateMeal(member.id, "breakfast")} color={isDark ? "#FFFFFF" : "#000000"} style={{ borderRadius: 50, width: 18, height: 18, }}/>
                   </View>
 
-                  <View className="w-16 items-center">
+                  <View className="w-12 items-center">
                     <Checkbox value={choice.lunch} disabled={busyKeys.includes(`${member.id}:${dateKey}`)} onValueChange={() => void updateMeal(member.id, "lunch")} color="black" style={{ borderRadius: 50, width: 18, height: 18,}} />
                   </View>
 
-                  <View className="w-16 items-center">
+                  <View className="w-12 items-center">
                     <Checkbox value={choice.dinner} disabled={busyKeys.includes(`${member.id}:${dateKey}`)} onValueChange={() => void updateMeal(member.id, "dinner")} color="black" style={{ borderRadius: 50, width: 18, height: 18,}} />
                   </View>
 
 
-                  <View className="w-20 items-center">
+                  <View className="w-16 items-center">
                     <Text className={`text-center font-semibold text-100-light `} > {memberTotal}</Text>
 
                     {/* Guest Number */}
                     {guestCount > 0 && (
                       <View className="mt-1 ">
-                        <Text className={`text-xs  font-medium p-1 rounded-xl text-100 bg-200 `}> Guest +{guestCount} </Text>
+                        <Text className="rounded-xl bg-200 p-1 text-[9px] font-medium text-100">Guest +{guestCount}</Text>
                       </View>
                     )}
                   </View> 
@@ -271,9 +278,9 @@ const Meal = () => {
 
             </View>
 
-            <View className="flex-row items-center justify-between py-4 px-4">
-              <Text className={`font-semibold text-100-light `}  > Total Meal</Text>
-              <Text className={`font-semibold text-100-light `}  > {totalMeals} </Text>
+            <View className="flex-row items-center justify-between border-t border-100 px-4 py-4">
+              <Text className="font-semibold text-100-light">Total meals</Text>
+              <Text className="font-semibold text-100-light">{dailyTotalMeals}</Text>
             </View>
 
           </View>

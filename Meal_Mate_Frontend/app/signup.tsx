@@ -17,6 +17,7 @@ import GridBackground from "@/components/GridBackground";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
+import AuthMark from "../assets/images/auth-mark.svg";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -68,7 +69,7 @@ const Signup = () => {
   };
 
   return (
-    <View className="flex-1 bg-base">
+    <View className="flex-1 bg-100">
       <GridBackground
         size={50}
         opacity={0.3}
@@ -77,19 +78,19 @@ const Signup = () => {
       <SafeAreaView className="z-10 flex-1 bg-transparent">
         <KeyboardAvoidingView className="flex-1">
         <ScrollView className="flex-1" contentContainerStyle={{ flexGrow: 1 }}>
-          <View className="flex-row items-center justify-center py-10">
-            <Text className="text-4xl font-semibold text-100">Sign Up</Text>
+          <View className="flex-row items-center justify-center py-4">
+            <Text className="text-2xl font-semibold text-100">Sign Up</Text>
           </View>
 
           {/* Sign Up Section and logo */}
           <View className="items-center justify-center py-5">
             <View className="items-center justify-center">
-              <View className="h-20 w-20  border rounded-2xl bg-black" />
+              <AuthMark width={70} height={70} />
               <View className="items-center justify-center py-3">
-                <Text className="text-3xl mt-2 font-bold text-100-light">
+                <Text className="mt-2 text-[28px] font-semibold text-100-light">
                   Create Account
                 </Text>
-                <Text className="text-base text-300">
+                <Text className="text-sm text-300">
                   Sign up to get started with your mess management
                 </Text>
               </View>
@@ -99,30 +100,30 @@ const Signup = () => {
           {/* Email & password section */}
           <View className="mx-8  py-2">
             <View className=" py-3">
-              <Text className="text-lg font-bold text-200">Name</Text>
-              <View className="flex-row items-center border border-200-input rounded-md">
+              <Text className="text-base font-semibold text-200">Name</Text>
+              <View className="flex-row items-center rounded-xl border border-200-input">
                 <Octicon
-                  className="pl-3 text-300"
+                  className="pl-4 text-300"
                   name="person"
-                  size={14}
+                  size={18}
                 />
                 <TextInput
                   placeholder="e.g. Mahbubur Rahman Rahi"
                   value={fullName}
                   onChangeText={setFullName}
                   autoCapitalize="words"
-                  className="py-3 px-1 text-100 placeholder:text-300"
+                  className="flex-1 px-3 py-4 text-100 placeholder:text-300"
                 />
               </View>
             </View>
 
             <View className=" py-3">
-              <Text className="text-lg font-bold text-200">Email</Text>
-              <View className="flex-row items-center border border-200-input rounded-md">
+              <Text className="text-base font-semibold text-200">Email</Text>
+              <View className="flex-row items-center rounded-xl border border-200-input">
                 <MaterialCommunityIcon
-                  className="pl-3 text-300"
+                  className="pl-4 text-300"
                   name="email-outline"
-                  size={14}
+                  size={18}
                 />
                 <TextInput
                   placeholder="example@gmail.com"
@@ -131,20 +132,20 @@ const Signup = () => {
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoComplete="email"
-                  className="flex-1 py-3 text-100 placeholder:text-300"
+                  className="flex-1 px-3 py-4 text-100 placeholder:text-300"
                 />
               </View>
             </View>
 
             <View className="py-2">
-              <Text className="text-lg font-bold text-200">Password</Text>
+              <Text className="text-base font-semibold text-200">Password</Text>
 
               {/* Input + Eye-Icon*/}
-              <View className="flex-row items-center border border-200-input rounded-md">
+              <View className="flex-row items-center rounded-xl border border-200-input">
                 <MaterialCommunityIcon
-                  className="pl-3 text-300"
+                  className="pl-4 text-300"
                   name="lock-outline"
-                  size={14}
+                  size={18}
                 />
                 <TextInput
                   placeholder="************"
@@ -152,7 +153,7 @@ const Signup = () => {
                   value={password}
                   onChangeText={setPassword}
                   autoComplete="new-password"
-                  className="flex-1 py-3 text-100 placeholder:text-300"
+                  className="flex-1 px-3 py-4 text-100 placeholder:text-300"
                 />
 
                 <TouchableOpacity
@@ -169,15 +170,15 @@ const Signup = () => {
             </View>
 
             <View className=" py-2">
-              <Text className="text-lg font-bold text-200">
+              <Text className="text-base font-semibold text-200">
                 Confirm Password
               </Text>
 
-              <View className="flex-row items-center border border-200-input rounded-md">
+              <View className="flex-row items-center rounded-xl border border-200-input">
                 <MaterialCommunityIcon
-                  className="pl-3 text-300"
+                  className="pl-4 text-300"
                   name="lock-outline"
-                  size={14}
+                  size={18}
                 />
                 <TextInput
                   placeholder="************"
@@ -185,7 +186,7 @@ const Signup = () => {
                   value={confirmPassword}
                   onChangeText={setConfirmPassword}
                   autoComplete="new-password"
-                  className="flex-1 py-3 text-100 placeholder:text-300"
+                  className="flex-1 px-3 py-4 text-100 placeholder:text-300"
                 />
 
                 <TouchableOpacity
@@ -206,12 +207,12 @@ const Signup = () => {
             {/* Button section */}
             <View className=" py-5">
               <Pressable
-                className="bg-black rounded-xl py-4 px-4 mt-5"
+                className="mt-5 rounded-[10px] bg-black px-4 py-4"
                 onPress={handleSignUp}
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color={theme === "dark" ? "#18181B" : "#FFFFFF"} />
                 ) : (
                   <Text className="text-center text-lg font-bold text-inverted">
                     Sign Up

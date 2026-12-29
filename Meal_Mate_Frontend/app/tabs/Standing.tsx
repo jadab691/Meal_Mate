@@ -328,7 +328,7 @@ const Standing = () => {
   const viewDropdown = (
     <>
       <Pressable
-        className={`flex-row items-center rounded-xl border-2 px-3 py-4 border-100 bg-100`}
+        className="flex-row items-center rounded-xl border border-100 bg-100 px-3 py-3"
         onPress={() => setShowViewDropdown((prev) => !prev)}
       >
         <Text className={`text-sm text-200`}>
@@ -343,7 +343,7 @@ const Standing = () => {
       </Pressable>
 
       {showViewDropdown && (
-        <View className="absolute right-0 top-[110%] z-10 w-36 overflow-hidden rounded-xl border-2 border-100 bg-100">
+        <View className="absolute right-0 top-[110%] z-10 w-36 overflow-hidden rounded-xl border border-100 bg-100">
           {(['monthly', 'daily'] as const).map((mode) => (
             <Pressable
               key={mode}
@@ -370,16 +370,16 @@ const Standing = () => {
   const monthlyView = (
     <>
       {/* Month + Monthly/Daily dropdown */}
-      <View className="flex-row mx-4 mb-5">
-        <View className="p-2">
+      <View className="mx-5 mb-3 mt-4 flex-row items-center gap-3">
+        <View className="flex-1">
           <View
-            className={`flex-row items-center justify-between rounded-xl border-2 w-64 px-4 py-4 border-100 bg-100`}
+            className="flex-row items-center justify-between rounded-xl border border-100 bg-100 px-3 py-3"
           >
             <Pressable onPress={() => changeMarketMonth(-1)}>
               <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
             </Pressable>
 
-            <Text className={`font-semibold text-200`}>
+            <Text className="text-sm font-normal text-200">
               {formattedMarketMonth}
             </Text>
 
@@ -393,7 +393,7 @@ const Standing = () => {
           </View>
         </View>
 
-        <View className="p-2">
+        <View className="w-[110px]">
           <View className="relative">{viewDropdown}</View>
         </View>
       </View>
@@ -409,12 +409,12 @@ const Standing = () => {
 
         return (
           <View key={label} className="mx-5 mb-3">
-            <View className={`rounded-xl overflow-hidden p-5 bg-300`}>
+            <View className="overflow-hidden rounded-xl bg-200 p-3">
               <Pressable
                 onPress={() => toggleDate(label)}
-                className="flex-row items-center justify-between px-4 py-4"
+                className="flex-row items-center justify-between px-1 py-2"
               >
-                <Text className={`text-base font-semibold text-200`}>
+                <Text className="text-xs font-semibold text-200">
                   {label}
                 </Text>
                 <Ionicon
@@ -425,28 +425,28 @@ const Standing = () => {
               </Pressable>
 
               {isExpanded && (
-                <View className="px-2 pb-3">
+                <View className="px-1 pb-1">
                   {dayData.length > 0 ? (
                     <>
                       {dayData.map((member, index) => (
                         <View
                           key={member.id || index}
-                          className={`mb-2 rounded-xl border border-100 bg-100`}
+                          className="mb-1 rounded-xl border border-100 bg-100"
                         >
-                          <View className="p-4">
-                            <Text className={`text-lg font-semibold text-100`}>
+                          <View className="px-3 pt-3">
+                            <Text className="text-xs font-medium text-100">
                               {member.name || 'Unknown'}
                             </Text>
                           </View>
 
-                          <View className="mx-4 h-[1px] bg-[className:var(--border-100)]" />
+                          <View className="mx-3 mt-2 h-[1px] bg-200" />
 
-                          <View className="flex-row items-center justify-between p-4">
-                            <Text className={`text-base font-medium text-100`}>
+                          <View className="flex-row items-center justify-between px-3 py-2">
+                            <Text className="text-xs font-medium text-100">
                               {member.product || 'Unknown'}
                             </Text>
 
-                            <Text className={`text-base font-semibold text-100`}>
+                            <Text className="text-xs font-semibold text-100">
                               ৳{Number(member.cost || 0).toLocaleString()}
                             </Text>
                           </View>
@@ -454,7 +454,7 @@ const Standing = () => {
                       ))}
 
                       <View className="px-2 py-1">
-                        <Text className={`font-bold text-right text-100`}>
+                        <Text className="text-right text-xs font-bold text-100">
                           Cost - ৳{dayTotal.toLocaleString()}
                         </Text>
                       </View>
@@ -481,7 +481,7 @@ const Standing = () => {
       <View className="mx-4 mb-5 flex-row items-center">
         <View className="mr-2 flex-1">
           <View
-            className={`flex-row items-center justify-between rounded-xl border-2 px-3 py-4 border-100 bg-100`}
+            className="flex-row items-center justify-between rounded-xl border border-100 bg-100 px-3 py-3"
           >
             <Pressable onPress={() => changeMarketDate(-1)}>
               <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
@@ -513,22 +513,22 @@ const Standing = () => {
         todayMarketItems.map((item) => (
           <View
             key={item.id}
-            className={`mx-5 my-2 rounded-xl border-2 border-100 bg-100`}
+            className="mx-5 my-1 rounded-xl border border-100 bg-100"
           >
-            <View className="p-5">
-              <Text className={`pl-1 text-base font-medium text-100`}>
+            <View className="px-4 pt-3">
+              <Text className="pl-1 text-xs font-medium text-100">
                 {item.name}
               </Text>
             </View>
 
-            <View className="mx-5 h-[1px] bg-[className:var(--border-100)]" />
+            <View className="mx-4 mt-2 h-[1px] bg-200" />
 
-            <View className="flex-row items-center justify-between p-5">
-              <Text className={`text-lg font-semibold text-100`}>
+            <View className="flex-row items-center justify-between px-4 py-3">
+              <Text className="text-sm font-semibold text-100">
                 {item.product}
               </Text>
 
-              <Text className={`text-lg font-semibold text-100`}>
+              <Text className="text-sm font-semibold text-100">
                 ৳{item.cost.toLocaleString()}
               </Text>
             </View>
@@ -638,9 +638,9 @@ const Standing = () => {
         showsVerticalScrollIndicator={false}
       >
         {/* Month */}
-        <View className="mx-5 mb-5 mt-5">
+        <View className="mx-5 mb-3 mt-4">
           <View
-            className={`flex-row items-center justify-between rounded-xl border-2 px-4 py-5 border-100 bg-100`}
+            className="flex-row items-center justify-between rounded-xl border border-100 bg-100 px-3 py-3"
           >
             <Pressable onPress={() => changePayMonth(-1)}>
               <MaterialIcon
@@ -671,19 +671,19 @@ const Standing = () => {
           paymentList.map((item, index) => (
             <View
               key={item.id ?? index}
-              className={`flex-row items-center justify-between mx-5 my-2 p-5 rounded-xl border-2 border-100 bg-100`}
+              className="mx-5 my-1 flex-row items-center justify-between rounded-xl border border-100 bg-100 px-4 py-3"
             >
-              <View className="p-5">
-                <Text className={`text-sm font-normal text-200`}>
+              <View>
+                <Text className="text-[9px] font-normal text-200">
                   {item.date || 'Unknown'}
                 </Text>
-                <Text className={`text-base font-medium text-100-light`}>
+                <Text className="text-xs font-medium text-100-light">
                   {item.name || 'Unknown'}
                 </Text>
               </View>
 
-              <View className="flex-row items-center justify-between p-5">
-                <Text className={`text-lg font-semibold text-100`}>
+              <View className="flex-row items-center justify-between">
+                <Text className="text-sm font-semibold text-100">
                   ৳{Number(item.cost || 0).toLocaleString('en-BD')}
                 </Text>
               </View>
@@ -882,9 +882,9 @@ const Standing = () => {
       contentContainerStyle={{ paddingBottom: 120 }}
     >
       {/* Month Selector */}
-      <View className="mx-5 mb-5 mt-5">
+      <View className="mx-5 mb-3 mt-4">
         <View
-          className={`flex-row items-center justify-between rounded-xl border-2 px-4 py-5 border-100 bg-100`}
+          className="flex-row items-center justify-between rounded-xl border border-100 bg-100 px-3 py-3"
         >
           <Pressable onPress={() => changeUtilMonth(-1)}>
             <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
@@ -903,9 +903,13 @@ const Standing = () => {
       </View>
 
       {/* Total Utilities Bill  */}
-      <View className="flex-row justify-between px-5 py-3">
+      <View className="mx-4 flex-row justify-between py-1">
         <Pressable
-          className={`w-full flex-row items-center justify-between rounded-xl p-5 bg-[#FA8D491A]`}
+          className={`w-full flex-row items-center justify-between rounded-xl p-3 ${
+            isDark
+              ? "border border-[#FA8D491A] bg-[#FA8D491A]"
+              : "bg-[#FFF0E8]"
+          }`}
           onPress={() => router.push({
             pathname: '/home/utilities_Bill',
             params: { month: billMonthKey },
@@ -913,55 +917,55 @@ const Standing = () => {
         >
           <View className="flex-row items-center">
             <View
-              className={`mr-3 h-[44px] w-[44px] items-center justify-center rounded-xl primary-trans-100`}
+              className="mr-3 h-9 w-9 items-center justify-center rounded-xl bg-primary-trans-100"
             >
               <Wallet2Icon width={24} height={24} className="text-300" />
             </View>
 
             <View>
-              <Text className={`text-xl font-semibold text-100`}>
+              <Text className="text-base font-semibold text-100">
                 ৳{totalCost.toLocaleString('en-BD')}
               </Text>
 
-              <Text className={`py-2 text-300`}>Total Utilities Bill</Text>
+              <Text className="text-xs text-300">Total Utilities Bill</Text>
             </View>
           </View>
 
           <MaterialIcon
             name="keyboard-arrow-right"
-            size={32}
+            size={22}
             className="text-300"
           />
         </Pressable>
       </View>
 
       {/* Per Head and Unpaid */}
-      <View className="mx-5 flex-row justify-between py-2">
-        <View className={`mr-1 flex-1 flex-row items-center rounded-xl p-4 shadow-md bg-100`}>
+      <View className="mx-4 flex-row justify-between gap-2 py-1">
+        <View className="flex-1 flex-row items-center rounded-xl border border-300-tiny bg-100 p-3">
           <View
-            className={`h-[44px] w-[44px] items-center justify-center rounded-xl primary-trans-100`}
+            className="h-9 w-9 items-center justify-center rounded-xl bg-primary-trans-100"
           >
             <UserIcon width={24} height={24} className="text-300" />
           </View>
 
           <View className="flex-col items-start pl-3">
-            <Text className={`text-lg font-semibold text-100`}>৳{perHeadShare.toLocaleString('en-BD', { maximumFractionDigits: 2 })}</Text>
-            <Text className={`text-sm font-medium text-300`}>Avg. Share</Text>
+            <Text className="text-base font-semibold text-100">৳{perHeadShare.toLocaleString('en-BD', { maximumFractionDigits: 2 })}</Text>
+            <Text className="text-xs font-medium text-300">Avg. Share</Text>
           </View>
         </View>
 
-        <View className={`ml-1 flex-1 flex-row items-center rounded-xl p-4 shadow-md bg-100`}>
+        <View className="flex-1 flex-row items-center rounded-xl border border-300-tiny bg-100 p-3">
           <View
-            className={`h-[44px] w-[44px] items-center justify-center rounded-xl primary-trans-100`}
+            className="h-9 w-9 items-center justify-center rounded-xl bg-primary-trans-100"
           >
             <WalletMinus width={24} height={24} className="text-300" />
           </View>
 
           <View className="flex-col items-start pl-3">
-            <Text className={`text-lg font-semibold text-danger-600`}>
+            <Text className="text-base font-semibold text-danger-600">
               ৳{unallocatedTotal.toLocaleString('en-BD', { maximumFractionDigits: 2 })}
             </Text>
-            <Text className={`text-sm font-medium text-300`}>Unallocated</Text>
+            <Text className="text-xs font-medium text-300">Unpaid</Text>
           </View>
         </View>
       </View>
@@ -981,9 +985,9 @@ const Standing = () => {
             String(item.cost).trim() !== '';
 
           return (
-            <View key={item.id ?? index} className="mx-5 my-2 flex-row items-center">
+            <View key={item.id ?? index} className="mx-4 my-1 flex-row items-center">
               <View
-                className={`min-h-[64px] flex-1 flex-row items-center justify-between rounded-xl border-2 px-5 py-5 border-100 bg-100`}
+                className="min-h-[64px] flex-1 flex-row items-center justify-between rounded-xl border border-100 bg-100 px-4 py-4"
               >
                 <Text className={`mr-3 flex-1 text-sm font-normal text-300`}>
                   {item.bill || 'Not Set'}
@@ -1035,9 +1039,7 @@ const Standing = () => {
       {/* Bill Input (Add New form) */}
       {showForm && (
         <View className="mx-5 mb-4 mt-4 flex-row items-center gap-2">
-          <View
-            className={`flex-1 flex-row items-center rounded-xl border-2 px-3 py-3 border-100 bg-100`}
-          >
+          <View className="flex-1 flex-row items-center rounded-xl border border-100 bg-100 px-3 py-2">
             <TextInput
               className={`my-2 mx-5 flex-1 rounded-xl border-2 px-5 py-2 text-sm placeholder:text-200 ${
                 isDark
@@ -1063,7 +1065,7 @@ const Standing = () => {
           </View>
 
           <Pressable
-            className={`h-24 w-20 rounded-xl items-center justify-center ${
+            className={`h-14 w-12 rounded-xl items-center justify-center ${
               isDark ? 'bg-[#FFFFFF]' : 'bg-black'
             }`}
             onPress={() => void handleAddBill()}
@@ -1071,7 +1073,7 @@ const Standing = () => {
           >
             <View
               className={`h-6 w-6 items-center justify-center rounded-full ${
-                isDark ? 'bg-black' : 'bg-white'
+                isDark ? 'bg-[#18181B]' : 'bg-white'
               }`}
             >
               <MaterialIcon
@@ -1087,7 +1089,7 @@ const Standing = () => {
       {/* Add New & Reset All Buttons */}
       <View className="mx-5 my-2 flex-row items-center">
         <Pressable
-          className={`flex-1 flex-row items-center justify-center rounded-xl border py-4 border-300`}
+          className="flex-1 flex-row items-center justify-center rounded-xl border py-3 border-300"
           onPress={() => setShowForm((prev) => !prev)}
         >
           <Add1Icon
@@ -1095,18 +1097,18 @@ const Standing = () => {
             height={24}
             className={isDark ? '#D4D4D8' : '#52525B'}
           />
-          <Text className={`ml-2 text-base font-semibold text-100-light`}>
-          Add Utility
+          <Text className="ml-2 text-sm font-semibold text-100-light">
+          Add New
           </Text>
         </Pressable>
 
         <Pressable
-          className={`ml-3 flex-1 items-center justify-center rounded-xl border py-4 bg-100 border-100`}
+          className="ml-3 flex-1 items-center justify-center rounded-xl border border-100 bg-200 py-3"
           onPress={() => void handleResetAll()}
           disabled={isResettingBills}
         >
-          <Text className={`text-base font-semibold text-100-light`}>
-            Reset All
+          <Text className="text-sm font-semibold text-100-light">
+            Rest All
           </Text>
         </Pressable>
       </View>
@@ -1124,7 +1126,7 @@ const Standing = () => {
 
     return (
       <Pressable
-        className={`${marginClass} flex-1 items-center rounded-xl p-3 ${
+        className={`${marginClass} flex-1 items-center rounded-lg p-3 ${
           isActive ? 'bg-black' : 'bg-200'
         }`}
         onPress={() => setActiveTab(tabValue)}
@@ -1141,9 +1143,9 @@ const Standing = () => {
   return (
     <SafeAreaView className={`flex-1 bg-100`}>
       <View className={`bg-base flex-1`}>
-        <View className="mb-5">
+        <View className="mb-1">
           <View
-            className={`flex-row items-center border-b-2 px-5 py-10 border-300-tiny bg-100`}
+            className="flex-row items-center border-b px-5 py-4 border-300-tiny bg-100"
           >
             <Text
               className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}
@@ -1155,7 +1157,7 @@ const Standing = () => {
         </View>
 
         {/* Upper Button — state switch */}
-        <View className="mx-5 flex-row my-5">
+        <View className="mx-5 my-3 flex-row">
           {tabButton('market', 'Market', 'mr-1')}
           {tabButton('payment', 'Payment', 'mx-1')}
           {tabButton('utilities', 'Utilities', 'ml-1')}
@@ -1220,7 +1222,7 @@ const Standing = () => {
                 disabled={isAllocating}
               >
                 {isAllocating ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color={isDark ? "#18181B" : "#FFFFFF"} />
                 ) : (
                   <Text className="font-semibold text-inverted">Save equal split</Text>
                 )}

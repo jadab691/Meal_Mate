@@ -86,20 +86,20 @@ const MarketCost = () => {
       <ScrollView className={`flex-1 bg-base`} contentContainerStyle={{ paddingBottom: 100 }}>        
         <View className={` bg-base`}>
         
-          <Pressable className={`flex-row items-center  border-x-2 border-b-2  px-5 py-10 bg-100 border-300-tiny`} onPress={() => router.push('../tabs/Home')} >
+          <Pressable className="flex-row items-center border-b px-5 py-4 bg-100 border-300-tiny" onPress={() => router.push('../tabs/Home')} >
             <MaterialIcon name="keyboard-arrow-left" size={28} className="text-300" />
             <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}> Market Cost </Text>
           </Pressable>
         </View>
 
         {/* Daily Date */}
-        <View className="px-5 pt-5 pb-2">
-          <View className={`flex-row items-center justify-between rounded-xl border-2  px-4 py-5 bg-100 border-100`}>
+        <View className="px-5 pt-4 pb-2">
+          <View className="flex-row items-center justify-between rounded-xl border px-3 py-3 bg-100 border-100">
             <Pressable onPress={() => changeDate(-1)}>
               <SimpleLineIcon name="arrow-left" size={18} className="text-300"/>
             </Pressable>
 
-            <Text className={`text-center font-semibold text-200`}> {formattedDate} </Text>
+            <Text className="text-center text-sm font-normal text-200">{formattedDate}</Text>
 
             <Pressable onPress={() => changeDate(1)}>
               <SimpleLineIcon name="arrow-right" size={18} className="text-300" />
@@ -118,19 +118,21 @@ const MarketCost = () => {
         ) : (
           marketItems.map((member) => (
 
-            <View key={member.id} className={`mx-5 my-2 rounded-xl  boder-100 bg-100`} >
+            <View key={member.id} className="mx-5 my-1 rounded-xl border border-100 bg-100">
               {/* Member */}
-              <View className="p-5">
-                <Text className={` text-base  text-100`}> {member.date || 'Unknown'} </Text>
-                <Text className={`text-xl pl-1 font-semibold text-100`}>{member.name || 'Unknown'}</Text>
+              <View className="px-4 pt-3">
+                <Text className="text-xs text-100">
+                  {member.date ? new Date(`${member.date}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }) : "Unknown"}
+                </Text>
+                <Text className="pl-1 text-sm font-semibold text-100">{member.name || 'Unknown'}</Text>
               </View>
 
-              <View className="mx-5 h-[1px] bg-200 dark:bg-default-800" />
+              <View className="mx-4 mt-2 h-[1px] bg-200 dark:bg-default-800" />
 
               {/* Product & Cost */}
-              <View className="flex-row items-center justify-between p-5">
-                <Text className={`text-xl font-semibold text-100`}> {member.product || 'Unknown'} </Text>
-                <Text className={`text-xl font-semibold text-100`}> ৳{member.cost || 0} </Text>
+              <View className="flex-row items-center justify-between px-4 py-3">
+                <Text className="text-sm font-semibold text-100">{member.product || 'Unknown'}</Text>
+                <Text className="text-sm font-semibold text-100">৳{member.cost.toLocaleString("en-BD")}</Text>
               </View>
 
             </View>
@@ -141,9 +143,9 @@ const MarketCost = () => {
       </ScrollView>
 
       {/* Today's Total Cost */}
-        <View className="mx-5 mb-10 flex-row items-center justify-between py-5">
-          <Text className={`text-2xl font-semibold text-100`}> {"Today's total cost"}</Text>
-          <Text className={`text-3xl font-bold text-100`}> ৳{totalCost.toLocaleString('en-BD')} </Text>
+        <View className="flex-row items-center justify-between border-t border-300-tiny bg-100 px-5 py-5">
+          <Text className="text-base font-semibold text-100">Today’s total cost</Text>
+          <Text className="text-base font-semibold text-100">৳{totalCost.toLocaleString('en-BD')}</Text>
 
         </View>
 

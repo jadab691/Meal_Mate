@@ -24,18 +24,18 @@ const ProfileMenuItem = ({
   return (
     <View className="px-5 py-2">
       <Pressable
-        className="flex-row items-center rounded-2xl border-2 px-4 py-5 bg-100 border-100"
+        className="flex-row items-center rounded-xl border px-4 py-4 bg-100 border-100"
         onPress={onPress}
       >
         <Icon width={24} height={24} className="text-100" />
 
-        <Text className="ml-3 flex-1 text-xl font-normal text-200">
+        <Text className="ml-3 flex-1 text-sm font-normal text-200">
           {title}
         </Text>
 
         <MaterialIcon
-          name="keyboard-arrow-right"
-          size={32}
+        name="keyboard-arrow-right"
+        size={22}
           className="text-100"
         />
       </Pressable>
@@ -99,9 +99,9 @@ const Profile = () => {
       >
         <View className="flex-1 bg-base">
           {/* Profile Header */}
-          <View className="items-center justify-center rounded-b-3xl border-b-2 border-x-2 py-10 shadow-xl/20 bg-100 border-300-tiny">
+          <View className="items-center justify-center border-b py-5 bg-100 border-300-tiny">
             {/* Profile Image */}
-            <View className="h-36 w-36 items-center justify-center overflow-hidden rounded-full border-2 bg-warning-50 dark:bg-default-800">
+            <View className="h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-300-tiny bg-[#FFFAE2]">
               {profileImage ? (
                 <Image
                   source={{ uri: profileImage }}
@@ -109,21 +109,25 @@ const Profile = () => {
                   resizeMode="cover"
                 />
               ) : (
-                <MaterialIcon name="person" size={85} className="text-default-400" />
+                <Image
+                  source={require("../../assets/images/design-avatar.png")}
+                  className="h-full w-full"
+                  resizeMode="cover"
+                />
               )}
             </View>
 
             {isLoading ? (
               <ActivityIndicator className="mt-10" />
             ) : (
-              <Text className="pt-10 text-2xl font-bold text-100">
+              <Text className="pt-3 text-lg font-semibold text-100">
                 {profile?.full_name ?? user?.user_metadata?.full_name ?? "Mess owner"}
               </Text>
             )}
           </View>
 
           {/* Profile Menu */}
-          <View className="py-10">
+          <View className="pt-5">
             <ProfileMenuItem
               title="Profile Information"
               Icon={ProfileIcon}
@@ -145,12 +149,12 @@ const Profile = () => {
 
             {/* Logout */}
             <Pressable
-              className="m-10 flex-row items-center justify-center"
+              className="mt-5 flex-row items-center justify-center py-3"
               onPress={handleLogout}
             >
-              <LogoutIcon width={24} height={24} className="text-danger-600" />
+              <LogoutIcon width={20} height={20} className="text-danger-600" />
 
-              <Text className="ml-3 font-medium text-danger-600" >
+              <Text className="ml-3 text-sm font-medium text-danger-600" >
                 Logout
               </Text>
             </Pressable>

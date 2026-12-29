@@ -16,6 +16,7 @@ import { MaterialCommunityIcon, Ionicon } from "@/components/Icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../context/ThemeContext";
 import { useAuth } from "../context/AuthContext";
+import AuthMark from "../assets/images/auth-mark.svg";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -47,7 +48,7 @@ const Login = () => {
   };
 
   return (
-    <View className="flex-1 bg-base">
+    <View className="flex-1 bg-100">
       <GridBackground
         size={50}
         opacity={0.3}
@@ -56,20 +57,19 @@ const Login = () => {
       <SafeAreaView className="z-10 flex-1 bg-transparent">
         <KeyboardAvoidingView className="flex-1">
         <ScrollView>
-          <View className="flex-row items-center justify-center py-10">
-            <Text className="text-4xl font-bold text-100">Login</Text>
+          <View className="flex-row items-center justify-center py-4">
+            <Text className="text-2xl font-semibold text-100">Log In</Text>
           </View>
 
           {/* Welcome Back Section and logo */}
-          <View className="items-center justify-center mt-5 py-5">
+          <View className="mt-5 items-center justify-center py-5">
             <View className="items-center justify-center">
-              <View className="h-20 w-20  border rounded-2xl bg-black" />
+              <AuthMark width={70} height={70} />
               <View className="items-center justify-center py-3">
-                <Text className="text-3xl mt-2 font-bold text-100-light">
-                  {" "}
+                <Text className="mt-2 text-[28px] font-semibold text-100-light">
                   Welcome Back!
                 </Text>
-                <Text className="text-lg text-300">
+                <Text className="text-sm text-300">
                   Log in to continue your mess management
                 </Text>
               </View>
@@ -79,12 +79,12 @@ const Login = () => {
           {/* Email & password section */}
           <View className="mx-8  py-2">
             <View className=" py-3">
-              <Text className="text-lg font-bold text-200">Email</Text>
-              <View className="flex-row items-center border border-200-input rounded-md">
+              <Text className="text-base font-semibold text-200">Email</Text>
+              <View className="flex-row items-center rounded-xl border border-200-input">
                 <MaterialCommunityIcon
-                  className="pl-3 text-300"
+                  className="pl-4 text-300"
                   name="email-outline"
-                  size={14}
+                  size={18}
                 />
                 <TextInput
                   value={email}
@@ -93,20 +93,20 @@ const Login = () => {
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoComplete="email"
-                  className="flex-1 py-3 text-300 placeholder:text-300"
+                  className="flex-1 px-3 py-4 text-300 placeholder:text-300"
                 />
               </View>
             </View>
 
             <View className="py-2">
-              <Text className="text-lg font-bold text-200">Password</Text>
+              <Text className="text-base font-semibold text-200">Password</Text>
 
               {/* Input + Eye-Icon*/}
-              <View className="flex-row items-center border border-200-input rounded-md">
+              <View className="flex-row items-center rounded-xl border border-200-input">
                 <MaterialCommunityIcon
-                  className="pl-3 text-300"
+                  className="pl-4 text-300"
                   name="lock-outline"
-                  size={14}
+                  size={18}
                 />
                 <TextInput
                   placeholder="************"
@@ -114,7 +114,7 @@ const Login = () => {
                   value={password}
                   onChangeText={setPassword}
                   autoComplete="password"
-                  className="flex-1 py-3 px-1 text-300 placeholder:text-300"
+                  className="flex-1 px-3 py-4 text-300 placeholder:text-300"
                 />
 
                 <TouchableOpacity
@@ -140,12 +140,12 @@ const Login = () => {
             {/* Button section */}
             <View className=" py-5">
               <Pressable
-                className="bg-black rounded-xl py-4 px-4 mt-5"
+                className="mt-5 rounded-[10px] bg-black px-4 py-4"
                 onPress={handleSignIn}
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color={theme === "dark" ? "#18181B" : "#FFFFFF"} />
                 ) : (
                   <Text className="text-center text-lg font-bold text-inverted">
                     Sign In

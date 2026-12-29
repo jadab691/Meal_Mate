@@ -71,19 +71,19 @@ const Password = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-100 border-300-tiny">
+    <SafeAreaView className="flex-1 bg-base">
       <ScrollView
-        className="flex-1 bg-safe"
+        className="flex-1 bg-base"
         contentContainerStyle={{ paddingBottom: 100 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View className="flex-1 bg-safe">
+        <View className="flex-1 bg-base">
 
           {/* Header */}
-          <View className="mb-10">
+          <View className="mb-4">
             <Pressable
-              className="flex-row items-center px-5 py-10 bg-100 border-300-tiny"
+              className="flex-row items-center px-5 py-4 bg-100 border-b border-300-tiny"
               onPress={() => router.replace('/profile/setting')}
             >
               <MaterialIcon
@@ -103,8 +103,8 @@ const Password = () => {
           </View>
 
           {/* Current Password */}
-          <View className="px-4 pt-5">
-            <Text className="mb-2 text-xl font-semibold text-100">
+          <View className="px-5 pt-4">
+            <Text className="mb-2 text-base font-semibold text-100">
               Current Password
             </Text>
 
@@ -148,8 +148,8 @@ const Password = () => {
           </View>
 
           {/* New Password */}
-          <View className="px-4 pt-5">
-            <Text className="mb-2 text-xl font-semibold text-100">
+          <View className="px-5 pt-4">
+            <Text className="mb-2 text-base font-semibold text-100">
               New Password
             </Text>
 
@@ -194,14 +194,14 @@ const Password = () => {
           </View>
 
           {/* Update Password Button */}
-          <View className="m-5 py-5">
+          <View className="mx-5 pt-6">
             <Pressable
-              className="mt-1 rounded-xl border border-default-900 bg-black px-4 py-6"
+              className="mt-1 rounded-xl border border-default-900 bg-black px-4 py-5"
               onPress={handleUpdatePassword}
               disabled={isSubmitting}
             >
               {isSubmitting ? (
-                <ActivityIndicator color="#FFFFFF" />
+                <ActivityIndicator color={isDark ? "#18181B" : "#FFFFFF"} />
               ) : (
                 <Text className="text-center text-lg font-bold text-inverted">
                   Update Password
