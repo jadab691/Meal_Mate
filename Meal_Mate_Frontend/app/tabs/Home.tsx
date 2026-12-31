@@ -153,7 +153,7 @@ const Home = () => {
             </View>
           </View>
 
-          <View className="mx-5">
+          <View className="mx-4">
             <View
               className={`h-[140px] w-full flex-row items-center justify-between rounded-[16px] px-[25px] py-[25px] ${
                 isDark //here change kora lagbo . manually bad dia auto kora lagbo .
@@ -162,7 +162,7 @@ const Home = () => {
               }`}
             >
               <View className="flex-col">
-                <Text className="text-[18px] font-semibold leading-[22px] text-200">
+                <Text className="text-[16px] font-semibold leading-[22px] text-200">
                   Today’s Total Meals
                 </Text>
 
@@ -218,7 +218,7 @@ const Home = () => {
 
           {/* Todays Meal */}
           <View className="mx-5 mb-[12px] mt-5 h-[24px] flex-row items-center justify-between">
-            <Text className="text-[18px] leading-[24px] text-100">
+            <Text className="text-[16px] font-bold leading-[24px] text-100">
               Today’s Meals
             </Text>
 
@@ -226,7 +226,7 @@ const Home = () => {
               className="mr-1 flex-row items-center"
               onPress={() => router.push("/home/all_meals")}
             >
-              <Text className="text-[14px] leading-[20px] text-100">
+              <Text className="text-[13px] leading-[20px] text-100">
                 View Details
               </Text>
               <MaterialIcon
@@ -244,7 +244,7 @@ const Home = () => {
                 <BreakfastIcon2 width={24} height={24} className="text-200" />
               </View>
 
-              <Text className="mt-[6px] text-[14px] font-semibold leading-[20px] text-100">
+              <Text className="mt-[6px] text-[12px] font-semibold leading-[20px] text-100">
                 Breakfast
               </Text>
               <Text className="mt-[4px] text-center text-[20px] font-semibold leading-[29px] text-100">
@@ -260,7 +260,7 @@ const Home = () => {
                 <LunchIcon2 width={24} height={24} className="text-200" />
               </View>
 
-              <Text className="mt-[6px] text-[14px] font-semibold leading-[20px] text-100">
+              <Text className="mt-[6px] text-[12px] font-semibold leading-[20px] text-100">
                 Lunch
               </Text>
               <Text className="mt-[4px] text-center text-[20px] font-semibold leading-[29px] text-100">
@@ -276,7 +276,7 @@ const Home = () => {
                 <Dinner2Icon width={24} height={24} className="text-200" />
               </View>
 
-              <Text className="mt-[6px] text-[14px] font-semibold leading-[20px] text-100">
+              <Text className="mt-[6px] text-[12px] font-semibold leading-[20px] text-100">
                 Dinner
               </Text>
               <Text className="mt-[4px] text-center text-[20px] font-semibold leading-[29px] text-100">
@@ -296,7 +296,7 @@ const Home = () => {
               </View>
 
               <View>
-                <Text className="text-[20px] font-semibold leading-[29px] text-100">
+                <Text className="text-[18px] font-semibold leading-[29px] text-100">
                   ৳{isLoading ? "…" : todayMarketCost.toLocaleString("en-BD")}
                 </Text>
                 <Text className="text-[14px] font-normal leading-[20px] text-200">
@@ -325,7 +325,7 @@ const Home = () => {
               </View>
 
               <View>
-                <Text className="text-[20px] font-semibold leading-[29px] text-100">
+                <Text className="text-[18px] font-semibold leading-[29px] text-100">
                   ৳{isLoading ? "…" : monthlyMarketCost.toLocaleString("en-BD")}
                 </Text>
                 <Text className="text-[14px] font-normal leading-[20px] text-200">
@@ -378,10 +378,10 @@ const Home = () => {
                 </View>
 
                 <View>
-                  <Text className="text-[20px] font-semibold leading-[29px] text-100">
+                  <Text className="text-[18px] font-semibold leading-[29px] text-100">
                     {isLoading ? "…" : members.length}
                   </Text>
-                  <Text className="text-[14px] font-normal leading-[20px] text-200">
+                  <Text className="text-[12px] font-normal leading-[20px] text-200">
                     Total Members
                   </Text>
                 </View>
@@ -435,7 +435,7 @@ const Home = () => {
         </Pressable>
       </ScrollView>
 
-      <View className="absolute bottom-0 right-5 items-end">
+      <View className="absolute bottom-12 right-8 items-end">
         {isQuickActionsOpen && (
           <View className="mb-3 items-end gap-2">
             <Pressable
@@ -463,7 +463,7 @@ const Home = () => {
           </View>
         )}
         <Pressable
-          className="h-11 w-11 items-center justify-center rounded-xl bg-black"
+          className="h-16 w-16 items-center justify-center rounded-2xl bg-black"
           onPress={() => setIsQuickActionsOpen((open) => !open)}
           accessibilityLabel={
             isQuickActionsOpen ? "Close quick actions" : "Open quick actions"
@@ -472,7 +472,7 @@ const Home = () => {
         >
           <MaterialIcon
             name={isQuickActionsOpen ? "close" : "add"}
-            size={32}
+            size={40}
             color={isDark ? "#18181B" : "#FFFFFF"}
           />
         </Pressable>

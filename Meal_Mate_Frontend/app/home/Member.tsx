@@ -18,6 +18,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Text from "@/components/Text";
 
@@ -37,12 +38,7 @@ interface MemberType {
 
 type MeasurableView = {
   measureInWindow: (
-    callback: (
-      x: number,
-      y: number,
-      width: number,
-      height: number,
-    ) => void,
+    callback: (x: number, y: number, width: number, height: number) => void,
   ) => void;
 };
 
@@ -54,8 +50,7 @@ const Member = () => {
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [showMember, setShowMember] = useState(false);
   const [editingMember, setEditingMember] = useState<MemberType | null>(null);
-  const [deletingMember, setDeletingMember] =
-    useState<MemberType | null>(null);
+  const [deletingMember, setDeletingMember] = useState<MemberType | null>(null);
   const [activeActionType, setActiveActionType] = useState<
     "edit" | "delete" | null
   >(null);
@@ -212,9 +207,7 @@ const Member = () => {
           const data = await api.listMembers(mess.id);
           if (!isActive) return;
           setMembers(
-            data
-              .filter((member) => member.is_active)
-              .map(toMemberView),
+            data.filter((member) => member.is_active).map(toMemberView),
           );
         } catch (error) {
           console.error("Error loading members:", error);
@@ -291,13 +284,15 @@ const Member = () => {
                 const isMenuOpen = activeMenuId === member.id;
 
                 return (
-                  <View key={member.id} className="mb-3 flex-row items-center">
-                    {isMenuOpen && activeActionType === "edit" && (
+                  <Swipeable
+                    key={member.id}
+                    containerStyle={{ marginBottom: 12 }}
+                    overshootLeft={false}
+                    overshootRight={false}
+                    renderLeftActions={() => (
                       <Pressable
-                        className="mr-2 h-[110px] w-[55px] items-center justify-center rounded-xl bg-success-100"
+                        className="mr-2 w-[60px] items-center justify-center rounded-xl bg-success-100"
                         onPress={() => {
-                          setActiveMenuId(null);
-                          setActiveActionType(null);
                           setEditingMember(member);
                         }}
                       >
@@ -311,71 +306,10 @@ const Member = () => {
                         </Text>
                       </Pressable>
                     )}
-
-                    <View className="flex-1 flex-row items-center justify-between rounded-xl border px-4 py-5 bg-100 border-100">
-                      <View className="h-[72px] w-[50px] items-center justify-center rounded-xl bg-200">
-                        <Text className="text-base text-300">
-                          {member.name
-                            .split(" ")
-                            .map((part) => part[0])
-                            .join("")
-                            .slice(0, 2)
-                            .toUpperCase()}
-                        </Text>
-                      </View>
-
-                      <View className="ml-3 flex-1">
-                        <Text className="text-base font-medium text-100-light">
-                          {member.name}
-                        </Text>
-
-                        <View className="mt-1 flex-row items-center">
-                          <Text className="mr-1 text-sm text-200">
-                            {member.phone}
-                          </Text>
-
-                          <Pressable
-                            onPress={() => copyPhone(member.phone)}
-                            hitSlop={8}
-                          >
-                            <CopyIcon
-                              width={18}
-                              height={18}
-                              className="text-200"
-                            />
-                          </Pressable>
-                        </View>
-
-                        <Text className="mt-1 text-xs text-200">
-                          Joined: {new Date(member.joindate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
-                        </Text>
-                      </View>
-
+                    renderRightActions={() => (
                       <Pressable
-                        ref={(ref) => {
-                          menuButtonRefs.current[member.id] =
-                            ref as MeasurableView | null;
-                        }}
-                        onPress={() => handleMorePress(member.id)}
-                        className="p-1"
-                        hitSlop={8}
-                      >
-                        <MoreIcon
-                          width={24}
-                          height={24}
-                          className="text-200"
-                        />
-                      </Pressable>
-                    </View>
-
-                    {isMenuOpen && activeActionType === "delete" && (
-                      <Pressable
-                        className="ml-2 h-[110px] w-[55px] items-center justify-center rounded-xl bg-danger-100"
-                        onPress={() => {
-                          setActiveMenuId(null);
-                          setActiveActionType(null);
-                          setDeletingMember(member);
-                        }}
+                        className="ml-2 w-[60px] items-center justify-center rounded-xl bg-danger-100"
+                        onPress={() => setDeletingMember(member)}
                       >
                         <AntDesignIcon
                           name="delete"
@@ -387,7 +321,113 @@ const Member = () => {
                         </Text>
                       </Pressable>
                     )}
-                  </View>
+                  >
+                    <View className="flex-row items-center">
+                      {isMenuOpen && activeActionType === "edit" && (
+                        <Pressable
+                          className="mr-2 h-[110px] w-[55px] items-center justify-center rounded-xl bg-success-100"
+                          onPress={() => {
+                            setActiveMenuId(null);
+                            setActiveActionType(null);
+                            setEditingMember(member);
+                          }}
+                        >
+                          <AntDesignIcon
+                            name="edit"
+                            size={20}
+                            className="text-success-900"
+                          />
+                          <Text className="mt-1 text-[10px] font-medium text-success-900">
+                            Edit
+                          </Text>
+                        </Pressable>
+                      )}
+
+                      <View className="flex-1 flex-row items-center justify-between rounded-xl border px-4 py-5 bg-100 border-100">
+                        <View className="h-[72px] w-[50px] items-center justify-center rounded-xl bg-200">
+                          <Text className="text-base text-300">
+                            {member.name
+                              .split(" ")
+                              .map((part) => part[0])
+                              .join("")
+                              .slice(0, 2)
+                              .toUpperCase()}
+                          </Text>
+                        </View>
+
+                        <View className="ml-3 flex-1">
+                          <Text className="text-base font-medium text-100-light">
+                            {member.name}
+                          </Text>
+
+                          <View className="mt-1 flex-row items-center">
+                            <Text className="mr-1 text-sm text-200">
+                              {member.phone}
+                            </Text>
+
+                            <Pressable
+                              onPress={() => copyPhone(member.phone)}
+                              hitSlop={8}
+                            >
+                              <CopyIcon
+                                width={18}
+                                height={18}
+                                className="text-200"
+                              />
+                            </Pressable>
+                          </View>
+
+                          <Text className="mt-1 text-xs text-200">
+                            Joined:{" "}
+                            {new Date(member.joindate).toLocaleDateString(
+                              "en-GB",
+                              {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                              },
+                            )}
+                          </Text>
+                        </View>
+
+                        <Pressable
+                          ref={(ref) => {
+                            menuButtonRefs.current[member.id] =
+                              ref as MeasurableView | null;
+                          }}
+                          onPress={() => handleMorePress(member.id)}
+                          className="p-1"
+                          hitSlop={8}
+                        >
+                          <MoreIcon
+                            width={24}
+                            height={24}
+                            className="text-200"
+                          />
+                        </Pressable>
+                      </View>
+
+                      {isMenuOpen && activeActionType === "delete" && (
+                        <Pressable
+                          className="ml-2 h-[110px] w-[55px] items-center justify-center rounded-xl bg-danger-100"
+                          onPress={() => {
+                            setActiveMenuId(null);
+                            setActiveActionType(null);
+                            setDeletingMember(member);
+                          }}
+                        >
+                          <AntDesignIcon
+                            name="delete"
+                            size={20}
+                            className="text-danger-800"
+                          />
+                          <Text className="mt-1 text-[10px] font-medium text-danger-800">
+                            Delete
+                          </Text>
+                        </Pressable>
+                      )}
+                    </View>
+                  </Swipeable>
                 );
               })
             )}
@@ -488,12 +528,13 @@ function toMemberView(member: ApiMember): MemberType {
     id: member.id,
     name: member.name,
     phone: member.phone,
-    joindate: new Date(
-      `${member.joined_on}T00:00:00`,
-    ).toLocaleDateString("en-US", {
-      month: "long",
-      day: "2-digit",
-      year: "numeric",
-    }),
+    joindate: new Date(`${member.joined_on}T00:00:00`).toLocaleDateString(
+      "en-US",
+      {
+        month: "long",
+        day: "2-digit",
+        year: "numeric",
+      },
+    ),
   };
 }

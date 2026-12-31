@@ -13,6 +13,7 @@ import {
 } from "@expo-google-fonts/fustat";
 import { FredokaOne_400Regular } from "@expo-google-fonts/fredoka-one";
 import { ActivityIndicator, Alert, Pressable, View } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Text from "@/components/Text";
 import { ThemeProvider, useTheme } from "../context/ThemeContext";
 import { AuthProvider, useAuth } from "../context/AuthContext";
@@ -119,23 +120,25 @@ export default function RootLayout() {
   }
 
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <MessProvider>
-          <AppStatusBar />
-          <AuthRedirector />
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="index" />
-            <Stack.Screen name="signup" />
-            <Stack.Screen name="forgot-password" />
-            <Stack.Screen name="verify-reset-code" />
-            <Stack.Screen name="reset-password" />
-            <Stack.Screen name="tabs" />
-            <Stack.Screen name="meal-record" />
-          </Stack>
-          <MessStatus />
-        </MessProvider>
-      </AuthProvider>
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider>
+        <AuthProvider>
+          <MessProvider>
+            <AppStatusBar />
+            <AuthRedirector />
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="index" />
+              <Stack.Screen name="signup" />
+              <Stack.Screen name="forgot-password" />
+              <Stack.Screen name="verify-reset-code" />
+              <Stack.Screen name="reset-password" />
+              <Stack.Screen name="tabs" />
+              <Stack.Screen name="meal-record" />
+            </Stack>
+            <MessStatus />
+          </MessProvider>
+        </AuthProvider>
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }

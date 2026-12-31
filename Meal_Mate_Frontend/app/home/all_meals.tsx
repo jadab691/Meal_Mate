@@ -111,7 +111,7 @@ const AllMeals = () => {
     
           <Pressable className="flex-row items-center border-b px-5 py-4 bg-100 border-300-tiny" onPress={() => router.push('../tabs/Home')} >
           <MaterialIcon name="keyboard-arrow-left" size={32} className='text-300' />
-          <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}>
+          <Text className={`mr-9 flex-1 text-center text-xl font-semibold text-100`}>
             All Meals
           </Text>
         </Pressable>
@@ -156,7 +156,7 @@ const AllMeals = () => {
               className="mx-5 my-1 rounded-xl border bg-100 border-100">
               {/* Member */}
               <View className="flex-row items-center justify-between px-4 py-4">
-                <Text className="text-base font-semibold text-100">{member.name || 'Unknown'}</Text>
+                <Text className="text-base font-bold text-140">{member.name || 'Unknown'}</Text>
                 <View>
                   <Text className="text-center text-lg font-semibold text-100">{total}</Text>
                   <Text className="text-center text-[10px] font-semibold text-200">Meals</Text>

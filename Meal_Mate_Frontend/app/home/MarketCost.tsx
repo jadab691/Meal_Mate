@@ -88,7 +88,7 @@ const MarketCost = () => {
         
           <Pressable className="flex-row items-center border-b px-5 py-4 bg-100 border-300-tiny" onPress={() => router.push('../tabs/Home')} >
             <MaterialIcon name="keyboard-arrow-left" size={28} className="text-300" />
-            <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}> Market Cost </Text>
+            <Text className={`mr-9 flex-1 text-center text-xl font-semibold text-100`}> Market Cost </Text>
           </Pressable>
         </View>
 
@@ -124,15 +124,15 @@ const MarketCost = () => {
                 <Text className="text-xs text-100">
                   {member.date ? new Date(`${member.date}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }) : "Unknown"}
                 </Text>
-                <Text className="pl-1 text-sm font-semibold text-100">{member.name || 'Unknown'}</Text>
+                <Text className="mt-1 text-sm font-bold text-140">{member.name || 'Unknown'}</Text>
               </View>
 
               <View className="mx-4 mt-2 h-[1px] bg-200 dark:bg-default-800" />
 
               {/* Product & Cost */}
               <View className="flex-row items-center justify-between px-4 py-3">
-                <Text className="text-sm font-semibold text-100">{member.product || 'Unknown'}</Text>
-                <Text className="text-sm font-semibold text-100">৳{member.cost.toLocaleString("en-BD")}</Text>
+                <Text className="text-sm font-bold text-100">{member.product || 'Unknown'}</Text>
+                <Text className="text-sm font-bold text-100">৳{member.cost.toLocaleString("en-BD")}</Text>
               </View>
 
             </View>
@@ -144,8 +144,8 @@ const MarketCost = () => {
 
       {/* Today's Total Cost */}
         <View className="flex-row items-center justify-between border-t border-300-tiny bg-100 px-5 py-5">
-          <Text className="text-base font-semibold text-100">Today’s total cost</Text>
-          <Text className="text-base font-semibold text-100">৳{totalCost.toLocaleString('en-BD')}</Text>
+          <Text className="text-base font-bold text-100">Today’s total cost</Text>
+          <Text className="text-base font-bold text-100">৳{totalCost.toLocaleString('en-BD')}</Text>
 
         </View>
 
