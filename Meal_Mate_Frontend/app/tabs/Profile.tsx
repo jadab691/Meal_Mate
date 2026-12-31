@@ -1,14 +1,27 @@
 import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useState } from "react";
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Image,
+  Pressable,
+  ScrollView,
+  View,
+} from "react-native";
 import Text from "@/components/Text";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { MaterialIcon , ProfileIcon, LogoutIcon, SettingIcon , InfocircleIcon} from "@/components/Icons";
+import {
+  MaterialIcon,
+  ProfileIcon,
+  LogoutIcon,
+  SettingIcon,
+  InfocircleIcon,
+  AntDesignIcon,
+} from "@/components/Icons";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/services/api";
 import type { Profile as ProfileRecord } from "@/services/api.types";
-
 
 type MenuItemProps = {
   title: string;
@@ -16,28 +29,20 @@ type MenuItemProps = {
   Icon: React.ComponentType<any>;
 };
 
-const ProfileMenuItem = ({
-  title,
-  onPress,
-  Icon,
-}: MenuItemProps) => {
+const ProfileMenuItem = ({ title, onPress, Icon }: MenuItemProps) => {
   return (
     <View className="px-5 py-2">
       <Pressable
         className="flex-row items-center rounded-xl border px-4 py-4 bg-100 border-100"
         onPress={onPress}
       >
-        <Icon width={24} height={24} className="text-100" />
+        <Icon width={20} height={20} className="text-100" />
 
         <Text className="ml-3 flex-1 text-sm font-normal text-200">
           {title}
         </Text>
 
-        <MaterialIcon
-        name="keyboard-arrow-right"
-        size={22}
-          className="text-100"
-        />
+        <AntDesignIcon name="right" size={16} className="text-100" />
       </Pressable>
     </View>
   );
@@ -52,12 +57,17 @@ const Profile = () => {
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      void api.getProfile()
+      void api
+        .getProfile()
         .then((data) => {
           if (active) setProfile(data);
         })
         .catch((error: unknown) => {
-          if (active) Alert.alert("Profile unavailable", error instanceof Error ? error.message : "Please try again.");
+          if (active)
+            Alert.alert(
+              "Profile unavailable",
+              error instanceof Error ? error.message : "Please try again.",
+            );
         })
         .finally(() => {
           if (active) setIsLoading(false);
@@ -83,7 +93,10 @@ const Profile = () => {
             await signOut();
             router.replace("/");
           } catch (error) {
-            Alert.alert("Logout failed", error instanceof Error ? error.message : "Please try again.");
+            Alert.alert(
+              "Logout failed",
+              error instanceof Error ? error.message : "Please try again.",
+            );
           }
         },
       },
@@ -121,7 +134,9 @@ const Profile = () => {
               <ActivityIndicator className="mt-10" />
             ) : (
               <Text className="pt-3 text-lg font-semibold text-100">
-                {profile?.full_name ?? user?.user_metadata?.full_name ?? "Mess owner"}
+                {profile?.full_name ??
+                  user?.user_metadata?.full_name ??
+                  "Mess owner"}
               </Text>
             )}
           </View>
@@ -138,7 +153,6 @@ const Profile = () => {
               title="Settings"
               Icon={SettingIcon}
               onPress={() => router.push("/profile/setting")}
-
             />
 
             <ProfileMenuItem
@@ -154,7 +168,7 @@ const Profile = () => {
             >
               <LogoutIcon width={20} height={20} className="text-danger-600" />
 
-              <Text className="ml-3 text-sm font-medium text-danger-600" >
+              <Text className="ml-3 text-sm font-normal text-danger-600">
                 Logout
               </Text>
             </Pressable>

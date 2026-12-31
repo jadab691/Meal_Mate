@@ -18,6 +18,9 @@ interface AuthContextValue {
   signUp: (credentials: SignUpWithPasswordCredentials) => Promise<boolean>;
   signOut: () => Promise<void>;
   updatePassword: (currentPassword: string, newPassword: string) => Promise<void>;
+  requestPasswordReset: (email: string) => Promise<void>;
+  verifyPasswordResetCode: (email: string, code: string) => Promise<void>;
+  resetPassword: (newPassword: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -85,6 +88,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [session?.user.email],
   );
 
+  const requestPasswordReset = useCallback(async (email: string) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    if (error) throw error;
+  }, []);
+
+  const verifyPasswordResetCode = useCallback(async (email: string, code: string) => {
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token: code,
+      type: 'recovery',
+    });
+    if (error) throw error;
+  }, []);
+
+  const resetPassword = useCallback(async (newPassword: string) => {
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) throw error;
+  }, []);
+
   const value = useMemo(
     () => ({
       session,
@@ -94,8 +116,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signUp,
       signOut,
       updatePassword,
+      requestPasswordReset,
+      verifyPasswordResetCode,
+      resetPassword,
     }),
-    [session, isLoading, signIn, signUp, signOut, updatePassword],
+    [
+      session,
+      isLoading,
+      signIn,
+      signUp,
+      signOut,
+      updatePassword,
+      requestPasswordReset,
+      verifyPasswordResetCode,
+      resetPassword,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

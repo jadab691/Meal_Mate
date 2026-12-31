@@ -23,6 +23,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/services/api";
 import { supabase } from "@/utils/supabase";
+import { isDemoMode } from "@/services/demoData";
 
 type Field = "name" | "email" | "phone";
 
@@ -35,9 +36,9 @@ interface EditButtonProps {
 const EditButton = ({ field, activeField, onToggle }: EditButtonProps) => (
   <Pressable onPress={() => onToggle(field)} hitSlop={10}>
     {activeField === field ? (
-      <MaterialIcon name="check" size={26} className="text-100" />
+      <MaterialIcon name="check" size={18} className="text-100" />
     ) : (
-      <AntDesignIcon name="edit" size={24} className="text-300" />
+      <AntDesignIcon name="edit" size={18} className="text-300" />
     )}
   </Pressable>
 );
@@ -61,7 +62,11 @@ const ProfileInfo = () => {
           setPhone(profile.phone ?? "");
           setEmail(user?.email ?? "");
         } catch (error) {
-          if (active) Alert.alert("Profile unavailable", error instanceof Error ? error.message : "Please try again.");
+          if (active)
+            Alert.alert(
+              "Profile unavailable",
+              error instanceof Error ? error.message : "Please try again.",
+            );
         } finally {
           if (active) setIsLoading(false);
         }
@@ -84,13 +89,25 @@ const ProfileInfo = () => {
       } else if (field === "phone") {
         await api.updateProfile({ phone: phone.trim() || null });
       } else if (email.trim() && email.trim() !== user?.email) {
-        const { error } = await supabase.auth.updateUser({ email: email.trim().toLowerCase() });
-        if (error) throw error;
-        Alert.alert("Check your email", "Confirm the address change using the link we sent you.");
+        if (isDemoMode) {
+          Alert.alert("Demo mode", "Email change is simulated in demo mode.");
+        } else {
+          const { error } = await supabase.auth.updateUser({
+            email: email.trim().toLowerCase(),
+          });
+          if (error) throw error;
+          Alert.alert(
+            "Check your email",
+            "Confirm the address change using the link we sent you.",
+          );
+        }
       }
       setEditField(null);
     } catch (error) {
-      Alert.alert("Could not save profile", error instanceof Error ? error.message : "Please try again.");
+      Alert.alert(
+        "Could not save profile",
+        error instanceof Error ? error.message : "Please try again.",
+      );
     }
   };
 
@@ -98,7 +115,7 @@ const ProfileInfo = () => {
     router.canGoBack() ? router.back() : router.replace("/tabs/Profile");
 
   return (
-    <SafeAreaView className="flex-1 bg-base">
+    <SafeAreaView className="flex-1 bg-100 border-300-tiny">
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -109,33 +126,29 @@ const ProfileInfo = () => {
           keyboardShouldPersistTaps="handled"
         >
           {/* Header */}
-          <View className="mb-5">
+          <View className="mb-6">
             <Pressable
-                className="flex-row items-center px-5 py-4 bg-100 border-b border-300-tiny"
+              className="flex-row items-center px-5 pb-5 py-4 bg-100 border-b border-300-tiny"
               onPress={goBack}
             >
-              <MaterialIcon
-                name="keyboard-arrow-left"
-                size={32}
-                className="text-100"
-              />
-              <Text               className="ml-3 flex-1 text-center text-xl font-semibold text-100">
+              <AntDesignIcon name="left" size={28} className="text-100" />
+              <Text className="ml-3  flex-1 text-center text-xl font-semibold text-100">
                 Profile Information
               </Text>
             </Pressable>
           </View>
 
-          {isLoading && <ActivityIndicator className="mb-6" />}
+          {isLoading && <ActivityIndicator className="mb-5" />}
 
           {/* Name_section_profile_info */}
           <View className="px-5">
             <Text className="mb-2 text-sm font-normal text-300">Full Name</Text>
-            <View className="flex-row items-center rounded-xl border px-4 py-4 bg-100 border-200-input">
+            <View className="flex-row items-center rounded-xl border px-[18px] py-4 bg-100 border-200-input">
               <ProfileIcon width={18} height={18} className="text-300" />
 
               {editField === "name" ? (
                 <TextInput
-                  className="ml-2 flex-1 text-base text-100"
+                  className="ml-[6px] flex-1 text-base text-100"
                   value={name}
                   onChangeText={setName}
                   onSubmitEditing={() => setEditField(null)}
@@ -143,7 +156,7 @@ const ProfileInfo = () => {
                   autoFocus
                 />
               ) : (
-                <Text className="ml-2 flex-1 text-base font-normal text-300">
+                <Text className="ml-[6px] flex-1 text-base font-normal text-300">
                   {name}
                 </Text>
               )}
@@ -159,7 +172,7 @@ const ProfileInfo = () => {
           {/* Email_section--profile_info */}
           <View className="px-5 pt-4">
             <Text className="mb-2 text-sm font-normal text-300">Email</Text>
-            <View className="flex-row items-center rounded-xl border px-4 py-4 bg-100 border-200-input">
+            <View className="flex-row items-center rounded-xl border px-[18px] py-4 bg-100 border-200-input">
               <MaterialCommunityIcon
                 name="email-outline"
                 size={18}
@@ -168,7 +181,7 @@ const ProfileInfo = () => {
 
               {editField === "email" ? (
                 <TextInput
-                  className="ml-2 flex-1 text-base text-100"
+                  className="ml-[6px] flex-1 text-base text-100"
                   value={email}
                   onChangeText={setEmail}
                   onSubmitEditing={() => setEditField(null)}
@@ -177,7 +190,7 @@ const ProfileInfo = () => {
                   autoFocus
                 />
               ) : (
-                <Text className="ml-2 flex-1 text-base font-normal text-300">
+                <Text className="ml-[6px] flex-1 text-base font-normal text-300">
                   {email}
                 </Text>
               )}
@@ -195,12 +208,12 @@ const ProfileInfo = () => {
             <Text className="mb-2 text-sm font-normal text-300">
               Phone Number
             </Text>
-            <View className="flex-row items-center rounded-xl border px-4 py-4 bg-100 border-200-input">
+            <View className="flex-row items-center rounded-xl border px-[18px] py-4 bg-100 border-200-input">
               <FeatherIcon name="phone" size={18} className="text-300" />
 
               {editField === "phone" ? (
                 <TextInput
-                  className="ml-2 flex-1 text-base text-100"
+                  className="ml-[6px] flex-1 text-base text-100"
                   value={phone}
                   onChangeText={setPhone}
                   onSubmitEditing={() => setEditField(null)}
@@ -208,7 +221,7 @@ const ProfileInfo = () => {
                   autoFocus
                 />
               ) : (
-                <Text className="ml-2 flex-1 text-base font-normal text-300">
+                <Text className="ml-[6px] flex-1 text-base font-normal text-300">
                   {phone}
                 </Text>
               )}

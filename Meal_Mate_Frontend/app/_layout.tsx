@@ -28,10 +28,14 @@ function AuthRedirector() {
   useEffect(() => {
     if (isLoading) return;
 
-    const isPublicRoute = pathname === "/" || pathname === "/signup";
+    const isLoginRoute = pathname === "/" || pathname === "/signup";
+    const isPublicRoute =
+      isLoginRoute ||
+      pathname === "/forgot-password" ||
+      pathname === "/verify-reset-code";
     if (!session && !isPublicRoute) {
       router.replace("/");
-    } else if (session && isPublicRoute) {
+    } else if (session && isLoginRoute) {
       router.replace("/tabs/Home");
     }
   }, [isLoading, pathname, session]);
@@ -123,6 +127,9 @@ export default function RootLayout() {
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="index" />
             <Stack.Screen name="signup" />
+            <Stack.Screen name="forgot-password" />
+            <Stack.Screen name="verify-reset-code" />
+            <Stack.Screen name="reset-password" />
             <Stack.Screen name="tabs" />
             <Stack.Screen name="meal-record" />
           </Stack>

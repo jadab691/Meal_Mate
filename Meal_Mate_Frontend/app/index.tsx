@@ -128,13 +128,14 @@ const Login = () => {
                   />
                 </TouchableOpacity>
               </View>
-              <View>
-                <Text className="text-right text-base  text-100">
-                  {" "}
-                  Forgot Password?{" "}
+              <Pressable
+                className="self-end py-2"
+                onPress={() => router.push("/forgot-password")}
+              >
+                <Text className="text-right text-base text-100">
+                  Forgot Password?
                 </Text>
-                {/* onPress={() => router.push("/forgot-password")} ---- For future*/}
-              </View>
+              </Pressable>
             </View>
 
             {/* Button section */}
